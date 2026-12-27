@@ -9,13 +9,16 @@ built from the Figma prototype “Beijing Smart Tour — Web”.
 
 ## What is inside
 
-Plain static site, **no build step, no dependencies, no external assets**:
+Plain static site, **no build step, no dependencies, no external requests**
+(photos are embedded, see below):
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | Page shell: header, navigation, footer |
 | `styles.css` | Design system (deep teal + warm sand + orange CTA, matched to Figma) |
 | `app.js` | Hash routing + all 12 views + interactions |
+| `photos.js` | Real photos embedded as data URIs (generated from `assets/`) |
+| `assets/*.jpg` | Original optimized photos (kept locally; see Photo sources) |
 | `render.yaml` | Render Blueprint for one-click static deployment |
 
 12 views, navigated by hash routes so any static host works:
@@ -63,3 +66,22 @@ python3 -m http.server 8000
 If you push a larger repository where this site lives in a subfolder,
 add `rootDir: website` under the service in `render.yaml`
 (or set the Static Site’s Root Directory to `website`).
+
+## Photo sources
+
+Real photographs, downloaded, resized/compressed (each under 200 KB) into
+`assets/`, then embedded into `photos.js` as data URIs so the deployed site
+makes no external image requests and never hotlinks. Source pages, for
+course attribution:
+
+| Photo | Used on | Source page |
+| --- | --- | --- |
+| Forbidden City | Home hero + card | https://www.topchinatravel.com/beijing |
+| Temple of Heaven | Home card | https://www.travelgumbo.com/temple-of-heaven-beijing-china/ |
+| Summer Palace | Home card | https://www.funliday.com/pois/17497?hl=en (image via Klook CDN) |
+| Great Wall (Mutianyu) | About & Accessibility | https://www.chinaodysseytours.com/knows/mutianyu-great-wall.html |
+| Beijing hutong | Itinerary detail | https://www.chinatrailfolk.com/city-journeys/beijing/ |
+
+Note: the GitHub integration used for deployment only pushes UTF-8 text
+files, so the JPEGs in `assets/` are not in the repository; the deployed
+site serves the same images from `photos.js`.

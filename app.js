@@ -64,6 +64,12 @@ const chips = (list, setName) => `<div class="chip-row" role="group">` + list.ma
      aria-pressed="${state[setName].has(label)}">${state[setName].has(label) ? "✓ " : ""}${esc(label)}</button>`).join("") + `</div>`;
 const head = (eye, title, sub) =>
   `<p class="eyebrow">${eye}</p><h1>${title}</h1><p class="lede">${sub}</p>`;
+const PHOTOS = window.PHOTOS || {};
+const photo = (key, alt, caption, style="") =>
+  `<figure class="photo-panel" style="${style}">
+     <img src="${PHOTOS[key] || ""}" alt="${esc(alt)}" loading="lazy">
+     <figcaption>${esc(caption)}</figcaption>
+   </figure>`;
 
 /* ---------- Views ---------- */
 function viewHome(){
@@ -80,8 +86,9 @@ function viewHome(){
       </div>
       <p class="small" style="color:var(--mint)">No account needed to preview your routes.</p>
     </div>
-    <div class="photo-panel photo-forbidden" role="img" aria-label="Photo placeholder: Forbidden City, step-free entrance">
-      Photo: Forbidden City, step-free entrance</div>
+    ${photo("forbidden-city",
+      "The Forbidden City in Beijing, golden roofs and red walls seen from Jingshan hill",
+      "Forbidden City — step-free entrance")}
   </div></section>
 
   <div class="wrap">
@@ -106,12 +113,14 @@ function viewHome(){
     <section class="block" aria-labelledby="featured">
       <h2 id="featured">Featured accessible experiences</h2>
       <div class="grid grid-3">
-        ${[["Forbidden City","Step-free route • 2.1 km","photo-forbidden"],
-           ["Temple of Heaven","Morning tai chi • shaded rests","photo-temple"],
-           ["Summer Palace","Lakeside, low-effort loop","photo-lake"]]
+        ${[["Forbidden City","Step-free route • 2.1 km","forbidden-city",
+             "The Forbidden City's golden roofs and red walls in Beijing"],
+           ["Temple of Heaven","Morning tai chi • shaded rests","temple-of-heaven",
+             "Hall of Prayer for Good Harvests at the Temple of Heaven"],
+           ["Summer Palace","Lakeside, low-effort loop","summer-palace",
+             "Tower of Buddhist Incense above Kunming Lake at the Summer Palace"]]
           .map(e => `<article class="card" style="padding:0;overflow:hidden">
-            <div class="photo-panel ${e[2]}" style="min-height:190px;border-radius:0;box-shadow:none"
-              role="img" aria-label="Photo placeholder: ${e[0]}">Photo placeholder</div>
+            ${photo(e[2], e[3], e[0], "min-height:190px;border-radius:0;box-shadow:none;margin:0")}
             <div style="padding:22px 26px"><h3>${e[0]}</h3><p class="muted">${e[1]}</p></div></article>`).join("")}
       </div>
       <div class="cta-row"><a class="btn btn-teal" href="#/planner">Start with the AI Planner</a></div>
@@ -252,8 +261,9 @@ function viewItinerary(){
         </article>`).join("")}
       </div>
       <aside>
-        <div class="photo-panel photo-map" role="img"
-          aria-label="Map placeholder showing the step-free route">Map placeholder — step-free route</div>
+        ${photo("hutong",
+          "A quiet old Beijing hutong lane with bicycles and local residents",
+          "Old Beijing hutong lanes near your route", "min-height:240px;margin:0")}
         <div class="card" style="margin-top:24px">
           <h3>Good to know</h3>
           <ul class="checks">
@@ -544,6 +554,10 @@ function viewAbout(){
   return `<div class="wrap">
     ${head("About & accessibility","Checked, not just claimed",
       "Accessibility information is verified before it reaches your itinerary — entrances, lifts, toilets and rest points included.")}
+    ${photo("great-wall",
+      "The Mutianyu section of the Great Wall winding over green mountains",
+      "Mutianyu Great Wall — cable car up, gentle section chosen for your family",
+      "min-height:300px;margin:0 0 28px")}
     <div class="grid grid-3">
       ${[["How we verify","Guides confirm step-free entrances in advance; closures trigger a reroute and escrow stays protected."],
          ["Languages","English, Svenska, 中文 and 9 more — planner, guide messages and live help included."],
