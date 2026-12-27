@@ -1,0 +1,10 @@
+# Render Blueprint — Beijing Smart Tour (static site, no build step)
+# Assumes the GitHub repository root is this `website/` folder.
+# If the repo root is the parent folder instead, add `rootDir: website`
+# to the service below and keep staticPublishPath as `.`.
+services:
+  - type: web
+    name: beijing-smart-tour
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

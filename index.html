@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beijing Smart Tour — Accessible family travel, planned by AI</title>
+<meta name="description" content="A calm, step-free Beijing itinerary for grandparents, parents and children — planned by AI, checked by verified local guides. Course prototype by li jiahao.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230B3D3A'/%3E%3Cpath d='M50 22 L68 50 L50 78 L32 50 Z' fill='%23E86A33'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="#/home" aria-label="Beijing Smart Tour — home">
+    <span class="brand-mark" aria-hidden="true">◈</span>
+    <span>Beijing Smart Tour</span>
+  </a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#/home" data-nav="home">Home</a>
+    <a href="#/planner" data-nav="planner">AI Planner</a>
+    <a href="#/trips" data-nav="trips">My Trips</a>
+    <a href="#/support" data-nav="support">Support</a>
+  </nav>
+  <div class="header-actions">
+    <label class="lang-label" for="lang">Language</label>
+    <select id="lang" class="lang-select" aria-label="Language">
+      <option value="en" selected>EN</option>
+      <option value="zh">中文</option>
+      <option value="sv">Svenska</option>
+    </select>
+    <a class="btn btn-primary btn-small" href="#/planner">Plan my trip</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div id="app" aria-live="polite"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand">Beijing Smart Tour</p>
+      <p class="footer-note">Accessible family travel • Verified local guides • Secure escrow payment</p>
+      <p class="footer-note">Course prototype — no real bookings or payments are processed.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="#/planner">AI Planner</a>
+      <a href="#/routes">Route options</a>
+      <a href="#/trips">My Trips</a>
+      <a href="#/support">Support</a>
+      <a href="#/about">About &amp; Accessibility</a>
+    </nav>
+    <p class="footer-lang">EN / 中文 / Svenska</p>
+  </div>
+</footer>
+
+<div id="modal-root"></div>
+<script src="app.js"></script>
+</body>
+</html>
