@@ -44,7 +44,7 @@ function tripDays(){
 }
 function fmtDate(iso){
   const d = new Date(iso + "T00:00:00");
-  return isNaN(d) ? iso : d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  return isNaN(d) ? iso : d.toLocaleDateString(LANG==="zh"?"zh-CN":LANG==="ru"?"ru-RU":"en-GB",{day:"numeric",month:"short",year:"numeric"});
 }
 const BREAKDOWNS = {
   comfort:  [["Attraction tickets",560],["Guide Chen Wei (2 days)",1350],
@@ -588,6 +588,374 @@ function viewAbout(){
   </div>`;
 }
 
+
+/* ---------- i18n: English / 中文 / Русский ---------- */
+let LANG = "en";
+try { LANG = localStorage.getItem("bst-lang") || "en"; } catch (e) {}
+if (!["en","zh","ru"].includes(LANG)) LANG = "en";
+const I18N = {
+"Skip to main content":["跳到主要内容","Перейти к основному содержанию"],
+"Main navigation":["主导航","Основная навигация"],
+"Footer navigation":["页脚导航","Навигация в подвале"],
+">Home<":[">首页<",">Главная<"],
+">AI Planner<":[">AI 规划<",">ИИ-планировщик<"],
+">My Trips<":[">我的行程<",">Мои поездки<"],
+">Support<":[">支持<",">Поддержка<"],
+"Language":["语言","Язык"],
+"Plan my trip":["规划我的旅行","Спланировать поездку"],
+"Accessible family travel • Verified local guides • Secure escrow payment":["无障碍家庭旅行 • 认证本地导游 • 安全托管付款","Доступные семейные путешествия • Проверенные местные гиды • Безопасная оплата через эскроу"],
+"Course prototype — no real bookings or payments are processed.":["课程原型——不处理真实预订或付款。","Учебный прототип — реальные бронирования и платежи не обрабатываются."],
+"Route options":["路线选项","Варианты маршрутов"],
+"About &amp; Accessibility":["关于与无障碍","О нас и доступность"],
+"About & Accessibility":["关于与无障碍","О нас и доступность"],
+"Accessible AI travel planning":["无障碍 AI 旅行规划","Доступное планирование путешествий с ИИ"],
+"Beijing, at your family&rsquo;s pace":["北京，按您家的节奏","Пекин в ритме вашей семьи"],
+"A calm, step-free itinerary for grandparents, parents and children — planned by AI, checked by verified local guides.":["为祖辈、父母和孩子设计的从容无台阶行程——AI 规划，认证本地导游核查。","Спокойный маршрут без ступеней для бабушек, дедушек, родителей и детей — спланирован ИИ и проверен надёжными местными гидами."],
+"Plan my Beijing trip":["规划我的北京之旅","Спланировать поездку в Пекин"],
+"How accessibility works":["无障碍如何运作","Как работает доступность"],
+"No account needed to preview your routes.":["预览路线无需注册账号。","Чтобы посмотреть маршруты, аккаунт не нужен."],
+"The Forbidden City in Beijing, golden roofs and red walls seen from Jingshan hill":["北京故宫，从景山望去的金顶红墙","Запретный город в Пекине: золотые крыши и красные стены, вид с холма Цзиншань"],
+"Forbidden City — step-free entrance":["故宫——无台阶入口","Запретный город — вход без ступеней"],
+"✓ Verified local guides":["✓ 认证本地导游","✓ Проверенные местные гиды"],
+"Licence and identity checked before you book":["预订前核查执照与身份","Лицензия и личность проверяются до бронирования"],
+"♿ Step-free routes":["♿ 无台阶路线","♿ Маршруты без ступеней"],
+"Ramps, lifts and rest points on every plan":["每条路线都有坡道、电梯和休息点","Пандусы, лифты и места отдыха в каждом маршруте"],
+"🔒 Secure escrow payment":["🔒 安全托管付款","🔒 Безопасная оплата через эскроу"],
+"Funds released only after your tour":["行程结束后才放款","Деньги переводятся только после экскурсии"],
+"How it works":["如何运作","Как это работает"],
+"Tell us your needs":["告诉我们您的需求","Расскажите о ваших потребностях"],
+"Dates, ages, walking comfort and interests — in plain language.":["日期、年龄、步行舒适度和兴趣——用大白话就行。","Даты, возраст, комфортная ходьба и интересы — простыми словами."],
+"Choose from 3 routes":["从 3 条路线中选择","Выберите из 3 маршрутов"],
+"Comfort, culture or budget. Never more than three choices.":["舒适、文化或省钱，永远不超过三个选项。","Комфорт, культура или экономия. Никогда не больше трёх вариантов."],
+"Travel with support":["全程有人支持","Путешествуйте с поддержкой"],
+"Verified guide, AR navigation and live help in your language.":["认证导游、AR 导航和您的语言的在线帮助。","Проверенный гид, AR-навигация и живая помощь на вашем языке."],
+"Featured accessible experiences":["精选无障碍体验","Избранные доступные впечатления"],
+"Forbidden City":["故宫","Запретный город"],
+"Step-free route • 2.1 km":["无台阶路线 • 2.1 公里","Маршрут без ступеней • 2,1 км"],
+"The Forbidden City's golden roofs and red walls in Beijing":["北京故宫的金顶红墙","Золотые крыши и красные стены Запретного города в Пекине"],
+"Temple of Heaven":["天坛","Храм Неба"],
+"Morning tai chi • shaded rests":["晨间太极 • 林荫休息","Утреннее тайцзи • отдых в тени"],
+"Hall of Prayer for Good Harvests at the Temple of Heaven":["天坛祈年殿","Зал молитвы о хорошем урожае в Храме Неба"],
+"Summer Palace":["颐和园","Летний дворец"],
+"Lakeside, low-effort loop":["湖边轻松环线","Лёгкий маршрут вдоль озера"],
+"Tower of Buddhist Incense above Kunming Lake at the Summer Palace":["颐和园昆明湖畔的佛香阁","Башня буддийского благовония над озером Куньмин в Летнем дворце"],
+"Start with the AI Planner":["从 AI 规划开始","Начать с ИИ-планировщика"],
+"Tell us about your family":["介绍一下您的家人","Расскажите о вашей семье"],
+"Maria Lindqvist, 38, from Stockholm — travelling with her mother (68) and daughter (6). We will keep every day under 3.5 km.":["Maria Lindqvist，38 岁，来自斯德哥尔摩——与母亲（68 岁）和女儿（6 岁）同行。我们保证每天步行不超过 3.5 公里。","Мария Линдквист, 38 лет, из Стокгольма — путешествует с мамой (68) и дочерью (6). Каждый день — не более 3,5 км пешком."],
+"Destination":["目的地","Направление"],
+"Beijing, China":["北京，中国","Пекин, Китай"],
+"Trip length":["行程天数","Продолжительность"],
+"Arrival":["到达日期","Дата прибытия"],
+"Departure":["离开日期","Дата отъезда"],
+"Travellers":["出行人","Путешественники"],
+"Adults":["成人","Взрослые"],
+"Age 18–64":["18–64 岁","Возраст 18–64"],
+"Children":["儿童","Дети"],
+"Our example: age 6":["示例：6 岁","В нашем примере: 6 лет"],
+"Seniors":["长者","Пожилые"],
+"Our example: age 68":["示例：68 岁","В нашем примере: 68 лет"],
+"Accessibility needs":["无障碍需求","Потребности в доступности"],
+"Step-free access":["无台阶通行","Доступ без ступеней"],
+"Frequent rests":["经常休息","Частые остановки для отдыха"],
+"Baby changing":["婴儿护理台","Пеленальные комнаты"],
+"Wheelchair friendly":["轮椅友好","Удобно для колясок"],
+"Low walking / day":["每天少走路","Мало ходьбы в день"],
+"Quiet places":["安静场所","Тихие места"],
+"Interests":["兴趣","Интересы"],
+"Culture & history":["文化与历史","Культура и история"],
+"Food":["美食","Еда"],
+"Nature & parks":["自然与公园","Природа и парки"],
+"Museums":["博物馆","Музеи"],
+"Shopping":["购物","Шопинг"],
+"Family activities":["亲子活动","Семейные занятия"],
+"Maximum walking per day":["每天最大步行距离","Максимум ходьбы в день"],
+"Gentle pace — drag to adjust (maximum 3.5 km)":["轻松节奏——拖动调整（最多 3.5 公里）","Спокойный темп — потяните, чтобы изменить (максимум 3,5 км)"],
+"Create my 3 route options":["生成我的 3 条路线","Создать мои 3 маршрута"],
+"Free preview. No payment or account needed yet.":["免费预览，暂时无需付款或注册。","Бесплатный просмотр. Оплата и аккаунт пока не нужны."],
+"Your comfort promise":["我们的舒适承诺","Наше обещание комфорта"],
+"Every route ≤ 3.5 km walking per day":["每条路线每天步行 ≤ 3.5 公里","Каждый маршрут — не более 3,5 км пешком в день"],
+"Rest stop at least every 45 minutes":["至少每 45 分钟休息一次","Остановка для отдыха как минимум каждые 45 минут"],
+"Step-free entrances checked in advance":["提前核查无台阶入口","Входы без ступеней проверяются заранее"],
+"Toilets and baby-changing marked":["标注卫生间和婴儿护理台","Туалеты и пеленальные комнаты отмечены"],
+"Prices shown before you book":["预订前明示价格","Цены видны до бронирования"],
+"We saw the Forbidden City without rushing my mother.":["我们逛了故宫，一点没催我妈妈。","Мы посмотрели Запретный город, ни разу не поторопив маму."],
+"The rest stops made all the difference.":["休息点安排得太贴心了。","Остановки для отдыха всё решили."],
+"Family story, Stockholm":["家庭故事，斯德哥尔摩","Семейная история, Стокгольм"],
+"Languages: English, Svenska, 中文 and 9 more.":["语言：English、中文、Русский 等 12 种。","Языки: English, 中文, Русский и ещё 9."],
+"Talk to a human planner":["和真人规划师聊聊","Поговорить с планировщиком"],
+"Choose the pace that fits":["选择适合您的节奏","Выберите подходящий темп"],
+"Only three options, so the choice stays easy.":["只有三个选项，选择更轻松。","Всего три варианта — выбрать легко."],
+"Gentle pace":["轻松节奏","Спокойный темп"],
+"Comfort Route":["舒适路线","Комфортный маршрут"],
+"Slowest pace, most rests":["最慢节奏，休息最多","Самый медленный темп, больше всего отдыха"],
+"Every 30 min":["每 30 分钟","Каждые 30 минут"],
+"Most comfortable":["最舒适","Самый комфортный"],
+"Forbidden City step-free route":["故宫无台阶路线","Запретный город без ступеней"],
+"Temple of Heaven morning visit":["天坛晨间游览","Утренний визит в Храм Неба"],
+"Private car between sights":["景点间专车接送","Личный автомобиль между достопримечательностями"],
+"Balanced Culture Route":["文化均衡路线","Сбалансированный культурный маршрут"],
+"Culture with gentle pacing":["文化之旅，节奏舒缓","Культура в спокойном темпе"],
+"Every 45 min":["每 45 分钟","Каждые 45 минут"],
+"Recommended for your family":["为您的家庭推荐","Рекомендуется вашей семье"],
+"Forbidden City + hutong walk":["故宫 + 胡同漫步","Запретный город + прогулка по хутунам"],
+"National Museum highlights":["国家博物馆精华","Главное в Национальном музее"],
+"Bilingual family guide":["双语家庭导游","Двуязычный семейный гид"],
+"Budget-Smart Route":["省钱路线","Экономный маршрут"],
+"Best value, still step-free":["最划算，依然无台阶","Лучшая цена, по-прежнему без ступеней"],
+"Best value":["最划算","Лучшая цена"],
+"Metro with lift stations":["有电梯的地铁站","Метро со станциями с лифтами"],
+"Free museum entries":["博物馆免费入场","Бесплатный вход в музеи"],
+"Group guide, small group":["小团导游","Групповой гид, маленькая группа"],
+"Walking":["步行","Ходьба"],
+"Rest stops":["休息点","Остановки для отдыха"],
+"Step-free rating":["无台阶评分","Оценка доступности без ступеней"],
+"Highlights":["亮点","Главное"],
+"Estimated total":["预估总价","Примерная сумма"],
+"View this itinerary":["查看这条行程","Посмотреть этот маршрут"],
+"Comfort guarantee: if a step-free entrance is closed on the day,":["舒适保障：如果当天无台阶入口关闭，","Гарантия комфорта: если вход без ступеней в этот день закрыт,"],
+"your guide reroutes you and the escrow payment stays protected.":["导游会为您改道，托管款项依然受保护。","гид изменит маршрут, а деньги в эскроу останутся защищены."],
+"Adjust my needs":["调整我的需求","Изменить мои потребности"],
+"Day 1 — Forbidden City, gently":["第 1 天——故宫，慢慢逛","День 1 — Запретный город, не спеша"],
+"Step-free entrance, Meridian Gate":["午门无台阶入口","Вход без ступеней, ворота Умэнь"],
+"Rest & toilets, Hall of Supreme Harmony":["太和殿休息与卫生间","Отдых и туалеты, Зал высшей гармонии"],
+"Lunch nearby, quiet family restaurant":["附近午餐，安静的家庭餐厅","Обед рядом, тихий семейный ресторан"],
+"Return to hotel, free afternoon":["返回酒店，下午自由活动","Возвращение в отель, свободный день"],
+"Day 2 — Temple of Heaven & hutongs":["第 2 天——天坛与胡同","День 2 — Храм Неба и хутуны"],
+"Morning tai chi with local seniors":["与本地长者一起晨练太极","Утреннее тайцзи с местными пожилыми людьми"],
+"Shaded rest, Echo Wall garden":["回音壁花园林荫休息","Отдых в тени, сад Стены эха"],
+"Hutong rickshaw, no walking needed":["胡同人力车，无需步行","Рикша по хутунам, ходить не нужно"],
+"Tea house, early finish":["茶馆，早点结束","Чайный дом, раннее завершение"],
+"Day 3 — Museum morning":["第 3 天——博物馆之晨","День 3 — Утро в музее"],
+"National Museum, lift entrance":["国家博物馆，电梯入口","Национальный музей, вход с лифтом"],
+"Children’s discovery corner":["儿童探索角","Детский уголок открытий"],
+"Farewell lunch, guide handover":["告别午餐，导游交接","Прощальный обед, передача дел гиду"],
+"Itinerary detail":["行程详情","Детали маршрута"],
+"A quiet old Beijing hutong lane with bicycles and local residents":["安静的老北京胡同，自行车与居民","Тихий старый пекинский хутун с велосипедами и местными жителями"],
+"Old Beijing hutong lanes near your route":["您路线附近的老北京胡同","Старые пекинские хутуны рядом с вашим маршрутом"],
+"Good to know":["小贴士","Полезно знать"],
+"Rest points and toilets marked":["休息点和卫生间已标注","Места отдыха и туалеты отмечены"],
+"Baby-changing at every main stop":["每个主要站点都有婴儿护理台","Пеленальные комнаты на каждой главной остановке"],
+"Weather: 18°C, light jacket advised":["天气：18°C，建议带薄外套","Погода: 18°C, советуем лёгкую куртку"],
+"Guide meets you at the hotel lobby":["导游在酒店大堂与您会合","Гид встретит вас в холле отеля"],
+"Route total":["路线总价","Итого по маршруту"],
+"Book tickets &amp; guide":["预订门票与导游","Забронировать билеты и гида"],
+"Booking summary":["预订摘要","Сводка бронирования"],
+"Attraction tickets":["景点门票","Билеты в достопримечательности"],
+"Guide Chen Wei (2 days)":["导游 Chen Wei（2 天）","Гид Чэнь Вэй (2 дня)"],
+"Family lunch reservation":["家庭午餐预订","Бронирование семейного обеда"],
+"Private car between sights":["景点间专车","Личный автомобиль между достопримечательностями"],
+"Service fee":["服务费","Сервисный сбор"],
+"Step-free transfers":["无台阶接送","Трансферы без ступеней"],
+"Group guide (small group)":["小团导游","Групповой гид (маленькая группа)"],
+"Metro with lift stations":["有电梯的地铁","Метро со станциями с лифтами"],
+"Emergency travel insurance":["紧急旅行保险","Экстренная туристическая страховка"],
+">Total<":[">总计<",">Итого<"],
+"You pay into secure escrow, not directly to providers.":["您付款到安全托管账户，而不是直接给服务商。","Вы платите на безопасный эскроу-счёт, а не напрямую поставщикам."],
+">Booking<":[">预订<",">Бронирование<"],
+"Tickets & local services":["门票与本地服务","Билеты и местные услуги"],
+"Everything is reserved in one place. Check each provider before you pay.":["所有项目一处预订。付款前请核查每个服务商。","Всё бронируется в одном месте. Проверьте каждого поставщика перед оплатой."],
+"Forbidden City tickets":["故宫门票","Билеты в Запретный город"],
+"15 Oct • 09:00 • step-free entrance":["10月15日 • 09:00 • 无台阶入口","15 октября • 09:00 • вход без ступеней"],
+"Official scenic-area partner":["景区官方合作伙伴","Официальный партнёр достопримечательности"],
+"Chen Wei — bilingual guide":["Chen Wei——双语导游","Чэнь Вэй — двуязычный гид"],
+"English / Svenska basics • family specialist":["英语 / 中文 / 俄语基础 • 家庭专长","Английский / китайский / основы русского • специалист по семьям"],
+"Licensed guide • ★ 4.9 (312 reviews)":["持证导游 • ★ 4.9（312 条评价）","Лицензированный гид • ★ 4,9 (312 отзывов)"],
+"Family lunch reservation":["家庭午餐预订","Бронирование семейного обеда"],
+"Quiet table, high chair, near exit":["安静桌位、儿童椅、靠近出口","Тихий столик, детский стульчик, рядом с выходом"],
+"Verified restaurant • ★ 4.8":["认证餐厅 • ★ 4.8","Проверенный ресторан • ★ 4,8"],
+"Check provider credentials":["查看服务商资质","Проверить документы поставщика"],
+"Back to itinerary":["返回行程","Назад к маршруту"],
+"Continue to secure payment":["继续安全付款","Перейти к безопасной оплате"],
+"Provider verification":["服务商核查","Проверка поставщика"],
+"Close verification dialog":["关闭核查窗口","Закрыть окно проверки"],
+"Bilingual family guide • English / Svenska basics":["双语家庭导游 • 英语 / 中文 / 俄语基础","Двуязычный семейный гид • английский / китайский / основы русского"],
+"★ 4.9 from 312 family reviews":["★ 4.9，来自 312 条家庭评价","★ 4,9 по 312 семейным отзывам"],
+"✓ Licence verified":["✓ 执照已核查","✓ Лицензия проверена"],
+"✓ Identity checked":["✓ 身份已核查","✓ Личность проверена"],
+"Beijing tour-guide licence checked against the official register":["北京导游执照已与官方名录核对","Лицензия пекинского гида сверена с официальным реестром"],
+"Identity and photo verified in person":["身份与照片已当面核实","Личность и фото проверены лично"],
+"Step-free route training completed":["已完成无台阶路线培训","Пройдено обучение маршрутам без ступеней"],
+"Free cancellation until 24 hours before the tour":["行程前 24 小时可免费取消","Бесплатная отмена за 24 часа до экскурсии"],
+"Chen Wei knew every lift, ramp and quiet toilet. My mother never felt rushed.":["Chen Wei 熟悉每部电梯、每条坡道和安静的卫生间。我妈妈全程没有被催促的感觉。","Чэнь Вэй знал каждый лифт, пандус и тихий туалет. Маму ни разу не торопили."],
+"Recent family review":["近期家庭评价","Недавний семейный отзыв"],
+"Back to booking":["返回预订","Назад к бронированию"],
+"Wallet, escrow & insurance":["钱包、托管与保险","Кошелёк, эскроу и страховка"],
+"Pay safely, release later":["安全付款，之后放款","Платите безопасно, перевод позже"],
+"Your money is held safely and released to providers only after your tour is completed.":["您的款项被安全托管，行程完成后才支付给服务商。","Ваши деньги надёжно хранятся и переводятся поставщикам только после завершения экскурсии."],
+"How escrow protects you":["托管如何保护您","Как эскроу вас защищает"],
+"You confirm":["您确认","Вы подтверждаете"],
+"Funds are held in escrow — providers cannot take them yet.":["款项托管中——服务商还不能取走。","Средства в эскроу — поставщики пока не могут их получить."],
+"You travel":["您出行","Вы путешествуете"],
+"Guide, tickets and lunch happen as planned.":["导游、门票和午餐按计划进行。","Гид, билеты и обед — всё по плану."],
+"You approve":["您确认完成","Вы одобряете"],
+"After completion, funds are released. Disputes freeze payment.":["完成后放款；有争议则冻结付款。","После завершения средства переводятся. Спор замораживает платёж."],
+"Medical help, trip interruption and lost documents —":["医疗援助、行程中断和证件丢失——","Медицинская помощь, прерывание поездки и потеря документов —"],
+"decision on claims within 48 hours.":["理赔 48 小时内决定。","решение по заявлениям в течение 48 часов."],
+"Insurance is on — included in the total.":["保险已开启——已包含在总价中。","Страховка включена — она уже в итоговой сумме."],
+"Insurance is off — you can add it before the tour.":["保险已关闭——行程前仍可添加。","Страховка выключена — её можно добавить до экскурсии."],
+"No hidden fees. The total you see is the total held in escrow:":["无隐藏费用。您看到的总价就是托管金额：","Без скрытых комиссий. Сумма, которую вы видите, — это сумма в эскроу:"],
+"This is a course prototype — no real payment is taken.":["这是课程原型——不会收取真实付款。","Это учебный прототип — реальная оплата не взимается."],
+"Confirm and hold funds safely":["确认并安全托管款项","Подтвердить и безопасно заморозить средства"],
+"Order confirmation":["订单确认","Подтверждение заказа"],
+"You&rsquo;re booked, Maria":["预订成功，Maria","Вы забронировали, Мария"],
+"held safely in escrow":["已安全托管","надёжно заморожено в эскроу"],
+"insurance included":["含保险","страховка включена"],
+"Booking code":["预订代码","Код бронирования"],
+"QR code placeholder for booking":["预订二维码占位","Заглушка QR-кода бронирования"],
+"QR placeholder":["二维码占位","Заглушка QR"],
+"Meeting point":["集合地点","Место встречи"],
+"Hotel lobby, 08:40 on Day 1":["酒店大堂，第 1 天 08:40","Холл отеля, 08:40 в первый день"],
+"Your guide":["您的导游","Ваш гид"],
+"Chen Wei — messages in English":["Chen Wei——可用中文/俄文沟通","Чэнь Вэй — сообщения на вашем языке"],
+"First entry":["首个入场","Первый вход"],
+"Forbidden City, step-free entrance 09:00":["故宫无台阶入口 09:00","Запретный город, вход без ступеней в 09:00"],
+"Add to My Trips":["加入我的行程","Добавить в мои поездки"],
+"Download itinerary":["下载行程单","Скачать маршрут"],
+"Get support":["获取支持","Получить поддержку"],
+"Beijing with mother & daughter":["与妈妈和女儿的北京之旅","Пекин с мамой и дочерью"],
+"Today — Day 1":["今天——第 1 天","Сегодня — день 1"],
+"2.1 km total":["共 2.1 公里","всего 2,1 км"],
+"Meet Chen Wei in the hotel lobby":["在酒店大堂与 Chen Wei 会合","Встреча с Чэнь Вэем в холле отеля"],
+"Forbidden City, step-free entrance":["故宫无台阶入口","Запретный город, вход без ступеней"],
+"Rest & toilets — Hall of Supreme Harmony":["休息与卫生间——太和殿","Отдых и туалеты — Зал высшей гармонии"],
+"Family lunch, quiet table reserved":["家庭午餐，已订安静桌位","Семейный обед, тихий столик забронирован"],
+"Back to hotel, free afternoon":["返回酒店，下午自由活动","Обратно в отель, свободный день"],
+"Confirm day completed":["确认今日完成","Подтвердить завершение дня"],
+"Change or cancel":["更改或取消","Изменить или отменить"],
+"AR navigation":["AR 导航","AR-навигация"],
+"Step-free directions with rest stops, in your language.":["无台阶路线指引，含休息点，用您的语言。","Указания без ступеней с местами отдыха на вашем языке."],
+"Next rest stop: 180 m ahead":["下一个休息点：前方 180 米","Следующее место отдыха: 180 м впереди"],
+"Nearest accessible toilet: 240 m":["最近的无障碍卫生间：240 米","Ближайший доступный туалет: 240 м"],
+"Guide is 5 minutes away":["导游 5 分钟后到达","Гид будет через 5 минут"],
+"Start AR navigation":["开始 AR 导航","Запустить AR-навигацию"],
+"Live help in English":["中文/俄文在线帮助","Живая помощь на вашем языке"],
+"A human planner answers within minutes, 07:00–22:00.":["真人规划师几分钟内回复，07:00–22:00。","Планировщик отвечает в течение нескольких минут, 07:00–22:00."],
+"Message live help":["联系在线帮助","Написать в живую помощь"],
+"Trip complete":["行程完成","Поездка завершена"],
+"Thank you, Maria":["谢谢您，Maria","Спасибо, Мария"],
+"Confirm completion to release the escrow payment to your providers.":["确认完成，即可将托管款支付给服务商。","Подтвердите завершение, чтобы перевести деньги из эскроу поставщикам."],
+"Escrow settlement record":["托管结算记录","Запись расчёта эскроу"],
+"Released ✓":["已放款 ✓","Переведено ✓"],
+">Held<":[">托管中<",">Заморожено<"],
+"Total settled":["结算总计","Итого рассчитано"],
+"✓ Completion confirmed — escrow released to your providers.":["✓ 已确认完成——托管款已支付给服务商。","✓ Завершение подтверждено — деньги из эскроу переведены поставщикам."],
+"Confirm completion &amp; release payment":["确认完成并放款","Подтвердить завершение и перевести оплату"],
+"How was your trip?":["这次旅行怎么样？","Как прошла поездка?"],
+"Star rating":["星级评分","Оценка в звёздах"],
+"Gentle pace, wonderful guide. My mother felt safe every day.":["节奏舒缓，导游很棒。妈妈每天都觉得很安心。","Спокойный темп, замечательный гид. Мама каждый день чувствовала себя в безопасности."],
+"Your review":["您的评价","Ваш отзыв"],
+"Review submitted ✓":["评价已提交 ✓","Отзыв отправлен ✓"],
+"Submit review":["提交评价","Отправить отзыв"],
+"Plan another trip":["再规划一次旅行","Спланировать ещё поездку"],
+"Travel poster: Beijing at our family's pace, October 2026":["旅行海报：北京，按我们家的节奏，2026 年 10 月","Туристический плакат: Пекин в ритме нашей семьи, октябрь 2026"],
+"Travel poster":["旅行海报","Туристический плакат"],
+"at our family&rsquo;s pace":["按我们家的节奏","в ритме нашей семьи"],
+"Maria • Mother • Daughter":["Maria • 妈妈 • 女儿","Мария • Мама • Дочь"],
+"October 2026":["2026 年 10 月","Октябрь 2026"],
+"Share your travel poster":["分享您的旅行海报","Поделиться плакатом"],
+"Poster link ready to share (prototype — nothing was posted).":["海报链接已备好可分享（原型——未实际发布）。","Ссылка на плакат готова (прототип — ничего не опубликовано)."],
+"AR preview: next rest stop 180 m ahead, step-free path highlighted.":["AR 预览：下一个休息点在前方 180 米，无台阶路径已高亮。","Предпросмотр AR: следующее место отдыха в 180 м, путь без ступеней подсвечен."],
+"We are here, in your language":["我们在这里，用您的语言服务","Мы здесь, на вашем языке"],
+"Cancel, dispute, refund or report — with clear timelines, no phone queues.":["取消、争议、退款或举报——时限清晰，无需电话排队。","Отмена, спор, возврат или жалоба — с чёткими сроками, без телефонных очередей."],
+"Cancel booking":["取消预订","Отменить бронирование"],
+"Free until 24 hours before the tour":["行程前 24 小时免费取消","Бесплатно за 24 часа до экскурсии"],
+"Start cancellation":["开始取消","Начать отмену"],
+"Open a dispute":["发起争议","Открыть спор"],
+"Escrow stays frozen while we review":["审核期间托管款保持冻结","Деньги в эскроу заморожены на время проверки"],
+"Insurance claim":["保险理赔","Страховое заявление"],
+"Decision within 48 hours":["48 小时内决定","Решение в течение 48 часов"],
+"File a claim":["提交理赔","Подать заявление"],
+"Report a problem":["报告问题","Сообщить о проблеме"],
+"Safety reports reviewed within 4 hours":["安全报告 4 小时内审核","Сообщения о безопасности рассматриваются в течение 4 часов"],
+"Report now":["立即报告","Сообщить сейчас"],
+"Your refund status —":["您的退款状态——","Статус вашего возврата —"],
+"Request received":["已收到申请","Запрос получен"],
+"15 Oct, 16:20":["10月15日 16:20","15 октября, 16:20"],
+"Provider response":["服务商回复","Ответ поставщика"],
+"Within 24 hours":["24 小时内","В течение 24 часов"],
+">Decision<":[">决定<",">Решение<"],
+"Refund to your card":["退款到您的卡","Возврат на вашу карту"],
+"3–5 working days":["3–5 个工作日","3–5 рабочих дней"],
+"Escrow stays frozen until the decision, so your money cannot disappear":["决定作出前托管款保持冻结，您的钱不会消失","Деньги в эскроу заморожены до решения, поэтому они не могут пропасть"],
+"while a dispute is open.":["只要争议未解决。","пока спор открыт."],
+"About & accessibility":["关于与无障碍","О нас и доступность"],
+"Checked, not just claimed":["实地核查，而非空谈","Проверено, а не просто заявлено"],
+"Accessibility information is verified before it reaches your itinerary — entrances, lifts, toilets and rest points included.":["无障碍信息在进入您的行程前都会核实——包括入口、电梯、卫生间和休息点。","Информация о доступности проверяется до попадания в ваш маршрут — включая входы, лифты, туалеты и места отдыха."],
+"The Great Wall winding over green mountains near Beijing":["长城蜿蜒于北京近郊的青山之间","Великая Китайская стена, извивающаяся по зелёным горам под Пекином"],
+"Great Wall — cable car up, gentle section chosen for your family":["长城——缆车上山，为家人选的平缓路段","Великая Китайская стена — подъём на канатной дороге, лёгкий участок для вашей семьи"],
+"How we verify":["我们如何核查","Как мы проверяем"],
+"Guides confirm step-free entrances in advance; closures trigger a reroute and escrow stays protected.":["导游提前确认无台阶入口；如关闭则改道，托管款依然受保护。","Гиды заранее подтверждают входы без ступеней; при закрытии маршрут меняется, а деньги в эскроу защищены."],
+">Languages<":[">语言<",">Языки<"],
+"English, Svenska, 中文 and 9 more — planner, guide messages and live help included.":["English、中文、Русский 等 12 种——规划、导游消息和在线帮助全覆盖。","English, 中文, Русский и ещё 9 — планировщик, сообщения гида и живая помощь."],
+"Family first":["家庭优先","Семья прежде всего"],
+"Routes are built for three generations travelling together: seniors, parents and children.":["路线为三代同行设计：长辈、父母和孩子。","Маршруты созданы для трёх поколений вместе: пожилых, родителей и детей."],
+"Our accessibility principles":["我们的无障碍原则","Наши принципы доступности"],
+"Maximum 3.5 km walking per day, shown before you book":["每天步行最多 3.5 公里，预订前明示","Максимум 3,5 км пешком в день, видно до бронирования"],
+"Rest stop at least every 45 minutes":["至少每 45 分钟休息一次","Остановка для отдыха как минимум каждые 45 минут"],
+"Toilets and baby-changing marked on every route":["每条路线都标注卫生间和婴儿护理台","Туалеты и пеленальные комнаты отмечены на каждом маршруте"],
+"Large, readable type and high contrast everywhere":["大字号易读字体，全站高对比度","Крупный читаемый шрифт и высокий контраст везде"],
+"Never more than three route choices":["永远不超过三个路线选项","Никогда не больше трёх вариантов маршрута"],
+"Talk to a human planner":["和真人规划师聊聊","Поговорить с планировщиком"],
+"Questions about wheelchairs, medication timing or a quieter route?":["关于轮椅、用药时间或更安静路线的问题？","Вопросы о колясках, времени приёма лекарств или более тихом маршруте?"],
+"A planner replies in your language.":["规划师会用您的语言回复。","Планировщик ответит на вашем языке."],
+"Contact support":["联系支持","Связаться с поддержкой"],
+"Beijing Smart Tour is a Product Design Course":["Beijing Smart Tour 是产品设计课程","Beijing Smart Tour — учебный прототип курса Product Design"],
+"prototype by li jiahao (Web design + AI agent design). No real bookings or payments are processed.":["原型，作者 li jiahao（网页设计 + AI 智能体设计）。不处理真实预订或付款。","автор li jiahao (веб-дизайн + дизайн ИИ-агента). Реальные бронирования и платежи не обрабатываются."],
+"Maria (38), mother (68), daughter (6)":["Maria（38），妈妈（68），女儿（6）","Мария (38), мама (68), дочь (6)"],
+"Booking":["预订","Бронирование"],
+"Guide Chen Wei":["导游 Chen Wei","Гид Чэнь Вэй"],
+"started for booking":["已为预订启动","начато для бронирования"],
+"we will reply in English within the timeline shown below.":["我们会在下方时限内用您的语言回复。","мы ответим на вашем языке в сроки, указанные ниже."],
+"Home":["首页","Главная"],
+"AI Planner":["AI 规划","ИИ-планировщик"],
+"My Trips":["我的行程","Мои поездки"],
+"Support":["支持","Поддержка"],
+"Culture &amp; history":["文化与历史","Культура и история"],
+"Nature &amp; parks":["自然与公园","Природа и парки"],
+"Within 48 hours":["48 小时内","В течение 48 часов"],
+"— Held":["——托管中","— заморожено"],
+"Rest &amp; toilets":["休息与卫生间","Отдых и туалеты"]
+};
+const I18N_PATTERNS = [
+ [/Covers all (\d+) travellers for/g, ["覆盖全部 $1 位出行人，仅需","Покрывает всех путешественников ($1) за"]],
+ [/For (\d+) travellers,/g, ["共 $1 位出行人，","Для путешественников ($1),"]],
+ [/(\d+) travellers/g, ["$1 位出行人","Путешественников: $1"]],
+ [/maximum ([\d.]+) km walking per day/g, ["每天步行最多 $1 公里","максимум $1 км пешком в день"]],
+ [/([\d.]+) km \/ day/g, ["$1 公里/天","$1 км/день"]],
+ [/(\d+) days/g, ["$1 天","Дней: $1"]],
+ [/Your rating: (\d) of 5/g, ["您的评分：$1 / 5","Ваша оценка: $1 из 5"]],
+ [/aria-label="(\d) stars?"/g, ['aria-label="$1 星"','aria-label="Оценка: $1"']],
+ [/Walking distance ([\d.]+ km)/g, ["步行距离 $1","Дистанция ходьбы $1"]],
+ [/Remove one (\w+)/g, ["减少一位 $1","Убрать одного: $1"]],
+ [/Add one (\w+)/g, ["增加一位 $1","Добавить одного: $1"]],
+];
+function tPhrase(s){
+  if (LANG === "en" || s == null) return s;
+  let out = String(s);
+  const keys = Object.keys(I18N).sort((a,b) => b.length - a.length);
+  for (const k of keys) if (out.includes(k)) out = out.split(k).join(I18N[k][LANG === "zh" ? 0 : 1]);
+  for (const [re, reps] of I18N_PATTERNS) out = out.replace(re, reps[LANG === "zh" ? 0 : 1]);
+  return out;
+}
+function translateHTML(html){
+  if (LANG === "en") return html;
+  const keep = [];
+  let out = html.replace(/data-(value|support)="[^"]*"|src="data:[^"]*"/g, m => { keep.push(m); return "\u0001" + (keep.length - 1) + "\u0002"; });
+  out = tPhrase(out.replace(/\s+/g, " "));
+  return out.replace(/\u0001(\d+)\u0002/g, (m,i) => keep[Number(i)]);
+}
+let chromeOriginal = null;
+function applyChrome(){
+  const header = document.querySelector(".site-header");
+  const footer = document.querySelector(".site-footer");
+  if (!chromeOriginal) chromeOriginal = { h: header.innerHTML, f: footer.innerHTML };
+  header.innerHTML = translateHTML(chromeOriginal.h);
+  footer.innerHTML = translateHTML(chromeOriginal.f);
+  const sel = document.getElementById("lang");
+  if (sel) sel.value = LANG;
+  document.documentElement.lang = LANG === "zh" ? "zh-CN" : LANG;
+}
+
 /* ---------- Router ---------- */
 const VIEWS = {
   home: viewHome, planner: viewPlanner, routes: viewRoutes, itinerary: viewItinerary,
@@ -606,12 +974,13 @@ function currentRoute(){
 function render(){
   const name = currentRoute();
   const viewName = name === "verify" ? "booking" : name;
-  document.getElementById("app").innerHTML = VIEWS[viewName]();
-  document.title = TITLES[name] + " — Beijing Smart Tour";
+  document.getElementById("app").innerHTML = translateHTML(VIEWS[viewName]());
+  document.title = tPhrase(TITLES[name]) + " — Beijing Smart Tour";
+  applyChrome();
   document.querySelectorAll("[data-nav]").forEach(a =>
     a.toggleAttribute("aria-current", false) ||
     (a.dataset.nav === viewName ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current")));
-  document.getElementById("modal-root").innerHTML = name === "verify" ? verifyModal() : "";
+  document.getElementById("modal-root").innerHTML = name === "verify" ? translateHTML(verifyModal()) : "";
   if (name === "verify"){
     const close = document.querySelector(".modal-close");
     if (close) close.focus();
@@ -621,7 +990,8 @@ function render(){
 function rerenderKeepScroll(){
   const y = window.scrollY;
   const name = currentRoute();
-  document.getElementById("app").innerHTML = VIEWS[name === "verify" ? "booking" : name]();
+  document.getElementById("app").innerHTML = translateHTML(VIEWS[name === "verify" ? "booking" : name]());
+  if (name === "verify") document.getElementById("modal-root").innerHTML = translateHTML(verifyModal());
   window.scrollTo(0, y);
 }
 
@@ -632,7 +1002,7 @@ document.addEventListener("click", e => {
     const set = state[chip.dataset.chip], value = chip.dataset.value;
     set.has(value) ? set.delete(value) : set.add(value);
     chip.setAttribute("aria-pressed", set.has(value));
-    chip.textContent = (set.has(value) ? "✓ " : "") + value;
+    chip.textContent = (set.has(value) ? "✓ " : "") + tPhrase(value);
     return;
   }
   const step = e.target.closest("[data-step]");
@@ -654,25 +1024,25 @@ document.addEventListener("click", e => {
     state.rating = Number(star.dataset.star);
     document.querySelectorAll("[data-star]").forEach(b =>
       b.setAttribute("aria-checked", Number(b.dataset.star) <= state.rating));
-    document.getElementById("rating-note").textContent = "Your rating: " + state.rating + " of 5";
+    document.getElementById("rating-note").textContent = tPhrase("Your rating: " + state.rating + " of 5");
     return;
   }
   if (e.target.id === "confirm-complete"){ state.completed = true; rerenderKeepScroll(); return; }
   if (e.target.id === "submit-review"){ state.reviewSubmitted = true; rerenderKeepScroll(); return; }
   if (e.target.id === "share-poster"){
     document.getElementById("share-note").textContent =
-      "Poster link ready to share (prototype — nothing was posted)."; return;
+      tPhrase("Poster link ready to share (prototype — nothing was posted)."); return;
   }
   if (e.target.id === "ar-start"){
     document.getElementById("ar-note").textContent =
-      "AR preview: next rest stop 180 m ahead, step-free path highlighted."; return;
+      tPhrase("AR preview: next rest stop 180 m ahead, step-free path highlighted."); return;
   }
   const support = e.target.closest("[data-support]");
   if (support){
     const note = document.getElementById("support-note");
     note.hidden = false;
-    note.textContent = support.dataset.support + " started for booking " + BOOKING_CODE +
-      " — we will reply in English within the timeline shown below.";
+    note.textContent = tPhrase(support.dataset.support) + tPhrase(" started for booking ") + BOOKING_CODE +
+      tPhrase(" — we will reply in English within the timeline shown below.");
     note.scrollIntoView({ behavior:"smooth", block:"center" });
     return;
   }
@@ -681,7 +1051,7 @@ document.addEventListener("click", e => {
       fmtDate(state.startDate) + " – " + fmtDate(state.endDate),
       "Booking " + BOOKING_CODE + " • Guide Chen Wei", "",
       ...DAYS.flatMap(d => [d[0] + " (" + d[1] + ")", ...d[2].map(t => "  " + t[0] + "  " + t[1]), ""])
-    ].join("\n");
+    ].map(tPhrase).join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([text], { type:"text/plain" }));
     a.download = "beijing-smart-tour-itinerary.txt";
@@ -693,19 +1063,22 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => {
   if (e.target.id === "insurance"){ state.insurance = e.target.checked; rerenderKeepScroll(); }
   if (e.target.id === "lang"){
-    e.target.setAttribute("aria-label", "Language: " + e.target.selectedOptions[0].text +
-      " (prototype keeps English copy)");
+    LANG = e.target.value;
+    try { localStorage.setItem("bst-lang", LANG); } catch (err) {}
+    applyChrome();
+    rerenderKeepScroll();
+    document.title = tPhrase(TITLES[currentRoute()]) + " — Beijing Smart Tour";
   }
 });
 document.addEventListener("input", e => {
   if (e.target.id === "km"){
     state.maxKm = Number(e.target.value);
-    document.getElementById("km-out").textContent = state.maxKm.toFixed(1) + " km / day";
+    document.getElementById("km-out").textContent = tPhrase(state.maxKm.toFixed(1) + " km / day");
   }
   if (e.target.id === "start" || e.target.id === "end"){
     state[e.target.id === "start" ? "startDate" : "endDate"] = e.target.value;
     const days = document.getElementById("days-readout");
-    if (days) days.value = tripDays() + " days";
+    if (days) days.value = tPhrase(tripDays() + " days");
   }
   if (e.target.id === "destination") state.destination = e.target.value;
 });

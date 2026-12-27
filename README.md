@@ -27,6 +27,10 @@ Plain static site, **no build step, no dependencies, no external requests**
 `#/verify` (provider-verification modal) · `#/wallet` · `#/confirmation` ·
 `#/trips` · `#/complete` · `#/support` · `#/about`
 
+Language switcher (header): **English / 中文 / Русский** — all 12 views,
+navigation, forms, captions and footer translate instantly, the choice is
+kept in `localStorage`, and planner/route state survives switching.
+
 Interactive flow: planner choices (dates, travellers, accessibility/interest
 chips, walking-distance slider ≤ 3.5 km/day) carry into the 3 route options;
 the chosen route carries into itinerary, booking and price breakdown;
