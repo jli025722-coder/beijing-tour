@@ -69,18 +69,22 @@ add `rootDir: website` under the service in `render.yaml`
 
 ## Photo sources
 
-Real photographs, downloaded, resized/compressed (each under 200 KB) into
-`assets/`, then embedded into `photos.js` as data URIs so the deployed site
-makes no external image requests and never hotlinks. Source pages, for
-course attribution:
+Real photographs found on **Pinterest** (matching the course Pinterest
+board “Beijing Smart Tour”), downloaded from Pinterest's image CDN,
+cropped/resized/compressed (each under 200 KB) into `assets/`, then
+embedded into `photos.js` as data URIs so the deployed site makes no
+external image requests and never hotlinks. Sources, for course
+attribution:
 
-| Photo | Used on | Source page |
+| Photo | Used on | Pinterest source |
 | --- | --- | --- |
-| Forbidden City | Home hero + card | https://www.topchinatravel.com/beijing |
-| Temple of Heaven | Home card | https://www.travelgumbo.com/temple-of-heaven-beijing-china/ |
-| Summer Palace | Home card | https://www.funliday.com/pois/17497?hl=en (image via Klook CDN) |
-| Great Wall (Mutianyu) | About & Accessibility | https://www.chinaodysseytours.com/knows/mutianyu-great-wall.html |
-| Beijing hutong | Itinerary detail | https://www.chinatrailfolk.com/city-journeys/beijing/ |
+| Forbidden City | Home hero + card | https://i.pinimg.com/originals/12/cc/67/12cc67dcf37782d80243d8a994da6839.jpg (via https://www.pinterest.com/ideas/forbidden-city/945670952375/) |
+| Temple of Heaven | Home card | https://i.pinimg.com/originals/17/68/4a/17684a5c6b16baf3a21cb2e215a8705a.jpg |
+| Summer Palace | Home card | https://i.pinimg.com/originals/75/95/10/75951094c2852580d30cbc7ac9946899.jpg (via https://www.pinterest.com/ideas/the-summer-palace/906662150050/) |
+| Great Wall | About & Accessibility | https://i.pinimg.com/originals/02/48/81/024881e4405d25d6ef742f1e0643078d.jpg |
+| Beijing hutong | Itinerary detail | https://i.pinimg.com/736x/77/a1/16/77a1161c7b2723bdeefb08a900404428.jpg (via https://www.pinterest.fr/ideas/old-hutong-beijing/899521851321/) |
+
+Course Pinterest board: https://www.pinterest.com/jli025722/beijing-smart-tour/
 
 Note: the GitHub integration used for deployment only pushes UTF-8 text
 files, so the JPEGs in `assets/` are not in the repository; the deployed

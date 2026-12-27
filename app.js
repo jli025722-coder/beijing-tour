@@ -555,8 +555,8 @@ function viewAbout(){
     ${head("About & accessibility","Checked, not just claimed",
       "Accessibility information is verified before it reaches your itinerary — entrances, lifts, toilets and rest points included.")}
     ${photo("great-wall",
-      "The Mutianyu section of the Great Wall winding over green mountains",
-      "Mutianyu Great Wall — cable car up, gentle section chosen for your family",
+      "The Great Wall winding over green mountains near Beijing",
+      "Great Wall — cable car up, gentle section chosen for your family",
       "min-height:300px;margin:0 0 28px")}
     <div class="grid grid-3">
       ${[["How we verify","Guides confirm step-free entrances in advance; closures trigger a reroute and escrow stays protected."],
