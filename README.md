@@ -16,18 +16,21 @@ Plain static site, **no build step, no dependencies, no external requests**
 | --- | --- |
 | `index.html` | Page shell: header, navigation, footer |
 | `styles.css` | Design system (deep teal + warm sand + orange CTA, matched to Figma) |
-| `app.js` | Hash routing + all 12 views + interactions |
+| `app.js` | Hash routing + all 14 views + interactions |
 | `photos.js` | Real photos embedded as data URIs (generated from `assets/`) |
 | `assets/*.jpg` | Original optimized photos (kept locally; see Photo sources) |
 | `render.yaml` | Render Blueprint for one-click static deployment |
 
-12 views, navigated by hash routes so any static host works:
+14 views, navigated by hash routes so any static host works:
 
 `#/home` · `#/planner` · `#/routes` · `#/itinerary` · `#/booking` ·
 `#/verify` (provider-verification modal) · `#/wallet` · `#/confirmation` ·
-`#/trips` · `#/complete` · `#/support` · `#/about`
+`#/trips` · `#/complete` · `#/support` · `#/about` · `#/choices`
+(Smarter choices: why each route/sight, who it suits, trade-offs, practical
+info, where to stay, FAQ) · `#/process` (Design process: research to
+prototype, course-task alignment, link to the Figma file)
 
-Language switcher (header): **English / 中文 / Русский** — all 12 views,
+Language switcher (header): **English / 中文 / Русский** — all 14 views,
 navigation, forms, captions and footer translate instantly, the choice is
 kept in `localStorage`, and planner/route state survives switching.
 

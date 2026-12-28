@@ -110,6 +110,32 @@ function viewHome(){
       </div>
     </section>
 
+    <section class="block" aria-labelledby="why-choices">
+      <p class="eyebrow" style="margin-top:0">Smarter choices</p>
+      <h2 id="why-choices">Why these choices, not just where to go</h2>
+      <p class="lede">For Maria (38), her mother (68) and her daughter (6), every recommendation
+        answers three questions: why this route, who it suits, and what you trade off.
+        Walking stays under 3.5 km a day, with rests planned before sights are added.</p>
+      <div class="grid grid-3">
+        ${[["Comfort Route — ¥2,480","2.4 km / day • rests every 30 min",
+             "Why choose it: the least walking and a private car between sights, so transfers never become the hardest part of the day.",
+             "Trade-off: the highest price, and fewer sights so the pace can stay slow."],
+           ["Balanced Culture Route — ¥1,960","3.2 km / day • rests every 45 min",
+             "Why choose it: the Forbidden City, hutongs and a museum in three days, with a bilingual guide handling tickets and timing.",
+             "Trade-off: close to the walking limit, so mornings start on time and afternoons stay free."],
+           ["Budget-Smart Route — ¥1,380","3.5 km / day • rests every 45 min",
+             "Why choose it: metro stations with lifts, free museum entries and a small-group guide keep the same sights for less.",
+             "Trade-off: walking sits at the daily cap and the group sets the pace, not your family."]]
+          .map(c => `<article class="card why-card"><h3>${c[0]}</h3>
+            <p><span class="chip chip-static">${c[1]}</span></p>
+            <p class="muted">${c[2]}</p><p class="muted">${c[3]}</p></article>`).join("")}
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#/choices">See why we chose these routes</a>
+        <a class="btn btn-ghost" href="#/process">Design process</a>
+      </div>
+    </section>
+
     <section class="block" aria-labelledby="featured">
       <h2 id="featured">Featured accessible experiences</h2>
       <div class="grid grid-3">
@@ -583,11 +609,228 @@ function viewAbout(){
         <a class="btn btn-ghost btn-block" style="color:#fff;border-color:#fff;margin-top:12px" href="#/planner">Plan my Beijing trip</a>
       </aside>
     </section>
+    <section class="block panel-sand" aria-labelledby="about-process">
+      <h2 id="about-process">Design process</h2>
+      <p class="muted">This site was not generated in one step. It follows a traceable process:
+        research, persona, information architecture, user flow, wireframes, visual design,
+        components, prototype, then a testing plan and iteration.</p>
+      <div class="cta-row" style="margin-bottom:0">
+        <a class="btn btn-teal" href="#/process">See the design process</a>
+        <a class="btn btn-ghost" href="https://www.figma.com/design/bqdnrbGC8iDtlegRsZ98No"
+          target="_blank" rel="noopener noreferrer">Open the Figma file</a>
+      </div>
+    </section>
     <p class="small muted" style="margin-top:36px">Beijing Smart Tour is a Product Design Course
       prototype by li jiahao (Web design + AI agent design). No real bookings or payments are processed.</p>
   </div>`;
 }
 
+
+function viewChoices(){
+  const routeCards = [
+    ["Comfort Route — ¥2,480","2.4 km / day","Rests every 30 min",
+     "The least walking of the three routes, a private car between sights, and the most rest stops. Transfers and queues are where a 68-year-old and a 6-year-old tire first, so this route spends money there instead of on more sights.",
+     "A family whose first priority is energy: a tired arrival day, a mother who needs frequent sits, or anyone who would rather see fewer places well.",
+     "The highest price, and deliberately fewer sights. You give up wandering time in the hutongs to protect the pace."],
+    ["Balanced Culture Route — ¥1,960","3.2 km / day","Rests every 45 min",
+     "The cultural core in three days — Forbidden City, Temple of Heaven with hutongs, and a museum morning — with a bilingual family guide who handles timed tickets, entrances and pacing so Maria does not have to.",
+     "This family on 15–17 October: it is the default recommendation because it fits the 3.5 km cap with room to spare and still feels like a real Beijing trip.",
+     "Walking is close to the limit, so the plan depends on starting the main sight in the morning and keeping afternoons free."],
+    ["Budget-Smart Route — ¥1,380","3.5 km / day","Rests every 45 min",
+     "The same headline sights for ¥580 less than Balanced: metro stations chosen for lifts, free museum entries, and a small-group guide instead of a private one. Step-free routing is kept, comfort extras are not.",
+     "A family watching the budget whose mother is comfortable on the metro and whose daughter can manage a group pace.",
+     "Walking sits exactly at the 3.5 km cap and the group, not your family, sets the timing. There is the least slack if someone is tired."],
+  ];
+  const sights = [
+    ["Forbidden City","Chosen first",
+     "The one sight a first-time family should not miss, and it is central, so transfers stay short. Our Day 1 plan uses a step-free entrance and a 2.1 km route with a rest and toilets halfway.",
+     "It is large and ticketed by time slot, with security queues. Book through official channels as early as they allow, carry the ID used for booking, and never pair it with a second big sight the same day."],
+    ["Temple of Heaven","Chosen for the morning",
+     "A park first and a monument second: flatter paths, shade, benches, and local seniors doing morning tai chi. For a 68-year-old it is the gentlest headline sight; for a 6-year-old there is space to move.",
+     "Its value is in the morning atmosphere, so it earns an early start on Day 2 rather than an afternoon slot."],
+    ["Summer Palace","Chosen, but as a choice",
+     "Lakeside scenery with a low-effort loop: you can enjoy Kunming Lake without climbing to every hall. It is the best nature option that still works at a gentle pace.",
+     "It sits away from the centre, so it costs half a day in travel. In a three-day trip it competes with the museum morning — we recommend picking one, not squeezing both."],
+    ["Great Wall","Deliberately not in the 3-day core",
+     "Iconic, but far from the centre, with slopes and steps even where a cable car helps. For three days, a 3.5 km walking cap, a 68-year-old and a 6-year-old, it would consume the energy budget of the whole trip.",
+     "Add it only with a fourth day or on the Comfort Route with a private car, choose a gentler section, and check cable-car operation and weather on official channels before you go."],
+    ["Hutongs","Chosen for everyday Beijing",
+     "Old lanes show how Beijing lives, not only how it ruled: breakfast stalls, courtyards, neighbours. A rickshaw option means the experience does not have to cost walking distance.",
+     "Some lanes are uneven, so we stay on main lanes, keep the walk short, and agree any rickshaw price before setting off."],
+  ];
+  const durations = [
+    ["Half a day","One anchor sight, done gently",
+     "Temple of Heaven in the morning, or a hutong walk with lunch. One sight plus a proper rest beats two sights rushed."],
+    ["One day","The Forbidden City, with an early finish",
+     "Morning entry, lunch nearby, free afternoon. A single full day should still end before everyone is exhausted."],
+    ["Two to three days","This trip: 15–17 October",
+     "Forbidden City, then Temple of Heaven with hutongs, then a museum morning or the Summer Palace. Each day has one anchor and one lighter experience."],
+    ["Four days","Add depth, not speed",
+     "The fourth day is where the Great Wall or the Summer Palace fits without stealing rest from the other days. Extra time buys slack, not a longer checklist."],
+  ];
+  const practical = [
+    ["How to get there",
+     "Prefer metro stations with lifts, or a taxi or private car door to door when energy matters more than price. Check lift status and step-free entrances before the day, not at the gate."],
+    ["Tickets and booking",
+     "Popular sights use timed, advance booking through official channels, and museums may need a reservation too. Book early, keep the booking ID with you, and treat any unofficial seller with caution."],
+    ["Opening hours",
+     "Hours vary by season and some sights close on certain days, so this page does not print exact times. Check the official site or app for your date before you plan the morning around it."],
+  ];
+  const stays = [
+    ["Near the centre, Dongcheng side",
+     "Shortest transfers to the Forbidden City and hutongs, which protects the walking budget. The trade-off is price: central family rooms cost more."],
+    ["Near the Temple of Heaven",
+     "Quieter streets and a park for gentle mornings, usually kinder on price. The trade-off is a longer ride to the Forbidden City on Day 1."],
+    ["By a metro interchange with lifts",
+     "The practical choice if the budget matters: one lift station near the hotel keeps every day step-free. Check the hotel itself for a step-free entrance, a lift, a family room and breakfast before booking."],
+  ];
+  const faqs = [
+    ["Is the Great Wall worth it in only three days?",
+     "For this family, usually not. It is a long transfer plus slopes, and it would use up the energy the other two days need. With a fourth day, or on the Comfort Route with a private car and a cable car, it becomes a good choice instead of a punishing one."],
+    ["What if my mother is tired in the middle of the day?",
+     "The plan already assumes it: rests every 30 to 45 minutes, one anchor sight per day, and free afternoons. Drop the lighter second experience first — the route is built so the day still works without it."],
+    ["What if Forbidden City tickets sell out?",
+     "Book through official channels as early as they allow. If your slot is gone, swap Day 1 and Day 2 rather than buying from an unofficial seller, and let the guide re-time the rest of the plan."],
+    ["What happens on a rainy day?",
+     "Swap the museum morning into the rainy slot and move the park or hutong time to a dry day. That is why the three days are ordered by flexibility, not only by fame."],
+    ["How much walking is it, really?",
+     "Every route stays at or under 3.5 km a day: Comfort 2.4 km, Balanced 3.2 km, Budget-Smart 3.5 km. The itinerary shows each day separately — 2.1 km, 2.8 km and 1.6 km — so you can judge the hardest day before booking."],
+    ["Will a 6-year-old be bored?",
+     "Each day mixes one famous sight with something active or tasty: tai chi in the park, a rickshaw ride, a children’s discovery corner, and lunch chosen for families. Shorter sights, more variety, earlier finishes."],
+  ];
+  return `<div class="wrap">
+    ${head("Smarter choices","Why these choices, not just where to go",
+      "Beijing has more sights than any family can see. The value here is the choosing: why these routes, who they suit, and what each one trades off — for Maria (38), her mother (68) and her daughter (6), 15–17 October 2026, walking at most 3.5 km a day.")}
+    <section aria-labelledby="rules">
+      <h2 id="rules">The rules behind every choice</h2>
+      <div class="grid grid-2">
+        ${[["Walking budget first","Sights are added only while the day stays under 3.5 km. Distance is a design limit, not an afterthought."],
+           ["One anchor sight a day","Each day has one headline sight and one lighter experience, so a tired afternoon never breaks the plan."],
+           ["Rests before distance","Rest stops, toilets and shade are placed first; the route is drawn between them."],
+           ["Ticket difficulty counts","A sight that is hard to book or far away must earn its place against an easier sight nearby."]]
+          .map(c => `<article class="card-flat why-card"><h3>${c[0]}</h3><p class="muted">${c[1]}</p></article>`).join("")}
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="route-why">
+      <h2 id="route-why">Three routes: why, who, and the trade-off</h2>
+      <p class="lede">Only three options, because ten options would push the hard work back onto the family.</p>
+      <div class="grid grid-3">
+        ${routeCards.map(c => `<article class="card why-card"><h3>${c[0]}</h3>
+          <div class="metric-row"><span class="chip chip-static">${c[1]}</span>
+          <span class="chip chip-static">${c[2]}</span></div>
+          <span class="choice-label">Why choose it</span><p class="muted">${c[3]}</p>
+          <span class="choice-label">Best for</span><p class="muted">${c[4]}</p>
+          <span class="choice-label">Trade-off</span><p class="muted">${c[5]}</p></article>`).join("")}
+      </div>
+      <div class="cta-row"><a class="btn btn-primary" href="#/routes">Compare the three routes</a>
+      <a class="btn btn-ghost" href="#/planner">Change my needs first</a></div>
+    </section>
+
+    <section class="block" aria-labelledby="sight-why">
+      <h2 id="sight-why">Why these sights — and why one is left out</h2>
+      <div class="grid grid-2">
+        ${sights.map(s => `<article class="card why-card">
+          <span class="badge">${s[1]}</span><h3 style="margin-top:12px">${s[0]}</h3>
+          <span class="choice-label">Why it is in</span><p class="muted">${s[2]}</p>
+          <span class="choice-label">Watch out</span><p class="muted">${s[3]}</p></article>`).join("")}
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="how-long">
+      <h2 id="how-long">How long do you need?</h2>
+      <div class="grid grid-2">
+        ${durations.map(d => `<article class="card-flat why-card">
+          <span class="badge">${d[0]}</span><h3 style="margin-top:12px">${d[1]}</h3>
+          <p class="muted">${d[2]}</p></article>`).join("")}
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="practical">
+      <h2 id="practical">Practical information</h2>
+      <div class="grid grid-3">
+        ${practical.map(p => `<article class="card why-card"><h3>${p[0]}</h3>
+          <p class="muted">${p[1]}</p></article>`).join("")}
+      </div>
+      <p class="notice">Opening hours, ticket rules and prices change. Always confirm on the
+        official site or app for the sight before you travel.</p>
+    </section>
+
+    <section class="block" aria-labelledby="stay">
+      <h2 id="stay">Where to stay, and why</h2>
+      <div class="grid grid-3">
+        ${stays.map(s => `<article class="card why-card"><h3>${s[0]}</h3>
+          <p class="muted">${s[1]}</p></article>`).join("")}
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="faq">
+      <h2 id="faq">Questions families ask before choosing</h2>
+      ${faqs.map(f => `<details class="faq"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}
+      <div class="cta-row"><a class="btn btn-primary" href="#/planner">Plan my Beijing trip</a>
+      <a class="btn btn-ghost" href="#/process">How this was designed</a></div>
+    </section>
+  </div>`;
+}
+
+function viewProcess(){
+  const steps = [
+    ["Research","Course brief, Beijing sights, and the constraints of travelling with a senior and a child: walking limits, rests, toilets, ticket difficulty. Visual references were collected on the course Pinterest board before any screen was drawn."],
+    ["Persona","One concrete family anchors every decision: Maria Lindqvist, 38, from Stockholm, with her mother (68) and daughter (6), in Beijing on 15–17 October 2026, walking at most 3.5 km a day. If a screen does not help her choose, it does not belong."],
+    ["Information architecture","Content is organised around choosing, not listing: needs first, then only three routes, then the itinerary, booking, payment protection, the trip itself, and support. Smarter choices explains the reasoning behind the routes."],
+    ["User flow","Planner, route options, itinerary detail, tickets and guide, provider verification, escrow payment, confirmation, My Trips, completion and review, and support with a refund tracker. Every step answers the question the previous step raises."],
+    ["Wireframes","The work is traceable in Figma step by step: User Journey and business process, then Page Flow with phase titles and call-to-action text only, then grey UX mock composition with no final text, then the final UI. Each screen can be followed back to the decision before it."],
+    ["Visual design","The UI is built over the Ant Design design system, adapted with only a few colours — deep teal, warm sand and an orange call to action — plus large readable type and high contrast, because the audience includes a 68-year-old reading on a phone."],
+    ["Components and specification","Buttons, chips, cards, steppers, route cards, timelines and the escrow tracker follow Ant Design component patterns as reusable components with defined states, documented with the design specification in Figma."],
+    ["Prototype","The Figma prototype covers desktop and mobile. This website is the working version of the same flow, with hash routing so every view can be opened and shared directly."],
+    ["Testing plan and iteration","Planned checks are task-based: can a first-time visitor explain why Balanced is recommended, find the walking distance for Day 2, and complete booking without help. Findings will be recorded as design changes, not invented results."],
+  ];
+  const iterations = [
+    ["Real photos replaced placeholders","Sight cards and the hero now use real photographs of the Forbidden City, Temple of Heaven, Summer Palace, Great Wall and hutongs, so families can judge places visually."],
+    ["Three languages made real","English, Chinese and Russian now translate every view, the navigation and the footer, and the choice is remembered between visits."],
+    ["Mobile version added","The Figma file gained a matching mobile prototype, and this site collapses to one column with large tap targets on small screens."],
+    ["Choice reasoning made visible","Teacher feedback asked why these routes, not only where to go. The Smarter choices page now states the why, the who and the trade-off for every route and sight."],
+  ];
+  return `<div class="wrap">
+    ${head("Design process","How this prototype was made",
+      "A traceable path from research to a working website, so the design decisions can be checked, not only the final screens admired.")}
+    <div class="panel-teal" style="margin-bottom:28px">
+      <h2>See the design file</h2>
+      <p>Desktop and mobile prototype frames, the traceable chain from User Journey to Page Flow to grey UX mock to final UI, the design process and the components and specification live in the Figma file for this project.</p>
+      <a class="btn btn-primary" href="https://www.figma.com/design/bqdnrbGC8iDtlegRsZ98No"
+        target="_blank" rel="noopener noreferrer">Open the Figma file</a>
+    </div>
+    <section aria-labelledby="process-steps">
+      <h2 id="process-steps">From research to prototype</h2>
+      <ol class="process-steps">
+        ${steps.map((s,i) => `<li><div class="step-num" aria-hidden="true">${i+1}</div>
+          <div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join("")}
+      </ol>
+    </section>
+    <section class="block" aria-labelledby="course-task">
+      <h2 id="course-task">Aligned with the course task</h2>
+      <div class="grid grid-3">
+        ${[["Non-standard inspiration, adapted",
+             "The course points to recent non-standard work — augmented reality, film-like interactive sites, and award galleries such as the Webby Awards. We borrow two ideas, each marked in Figma at the screen where it applies: AR step-free navigation with rest stops on the My Trips screen, and a cinematic travel-poster moment on the trip-complete screen. We differ where our users require it: no gesture-heavy spectacle or autoplay, because a 68-year-old and a 6-year-old need large type, calm pacing and never more than three choices."],
+           ["Post-delivery testing and data (plan)",
+             "Planned, not yet run, and annotated in Figma with arrows to the exact screen: A/B tests on route-card order and choice wording; product logs and web analytics to see where families leave the planner; a short survey after the trip; and benchmark usability tasks, such as explaining why Balanced is recommended. Results will be reported as measured, not assumed."],
+           ["Users, business process, value",
+             "Target users are three-generation international families. The business process runs planner, guide and tickets, escrow payment, trip, completion and review, inside a wider system of official ticket channels, metro lifts, maps and guide messaging. Value Canvas view: strengths are visible choice reasoning and a walking cap; improvements needed are real ticket availability, live lift status, and testing with real seniors."]]
+          .map(c => `<article class="card why-card"><h3>${c[0]}</h3>
+            <p class="muted">${c[1]}</p></article>`).join("")}
+      </div>
+    </section>
+    <section class="block" aria-labelledby="iterations">
+      <h2 id="iterations">What changed along the way</h2>
+      <div class="grid grid-2">
+        ${iterations.map(c => `<article class="card why-card"><h3>${c[0]}</h3>
+          <p class="muted">${c[1]}</p></article>`).join("")}
+      </div>
+      <div class="cta-row"><a class="btn btn-primary" href="#/choices">Read the smarter choices</a>
+      <a class="btn btn-ghost" href="#/about">About and accessibility</a></div>
+    </section>
+  </div>`;
+}
 
 /* ---------- i18n: English / 中文 / Русский ---------- */
 let LANG = "en";
@@ -914,7 +1157,163 @@ const I18N = {
 "Nature &amp; parks":["自然与公园","Природа и парки"],
 "Within 48 hours":["48 小时内","В течение 48 часов"],
 "— Held":["——托管中","— заморожено"],
-"Rest &amp; toilets":["休息与卫生间","Отдых и туалеты"]
+"Rest &amp; toilets":["休息与卫生间","Отдых и туалеты"],
+"Smarter choices":["更明智的选择","Более разумный выбор"],
+">Smarter choices<":[">更明智的选择<",">Более разумный выбор<"],
+"Design process":["设计过程","Процесс проектирования"],
+">Design process<":[">设计过程<",">Процесс проектирования<"],
+"Why these choices, not just where to go":["为什么这样选，而不只是去哪里","Почему именно этот выбор, а не просто куда пойти"],
+"For Maria (38), her mother (68) and her daughter (6), every recommendation answers three questions: why this route, who it suits, and what you trade off. Walking stays under 3.5 km a day, with rests planned before sights are added.":["为 Maria（38 岁）、她的母亲（68 岁）和女儿（6 岁），每条推荐都回答三个问题：为什么选这条路线、适合谁、要做何取舍。每天步行不超过 3.5 公里，休息点先于景点排入计划。","Для Марии (38), её мамы (68) и дочери (6) каждая рекомендация отвечает на три вопроса: почему этот маршрут, кому он подходит и чем приходится поступиться. Ходьба — не более 3,5 км в день, а отдых планируется раньше, чем добавляются достопримечательности."],
+"Comfort Route — ¥2,480":["舒适路线——¥2,480","Комфортный маршрут — ¥2 480"],
+"Balanced Culture Route — ¥1,960":["文化均衡路线——¥1,960","Сбалансированный культурный маршрут — ¥1 960"],
+"Budget-Smart Route — ¥1,380":["省钱路线——¥1,380","Экономный маршрут — ¥1 380"],
+"2.4 km / day • rests every 30 min":["2.4 公里/天 • 每 30 分钟休息","2,4 км/день • отдых каждые 30 минут"],
+"3.2 km / day • rests every 45 min":["3.2 公里/天 • 每 45 分钟休息","3,2 км/день • отдых каждые 45 минут"],
+"3.5 km / day • rests every 45 min":["3.5 公里/天 • 每 45 分钟休息","3,5 км/день • отдых каждые 45 минут"],
+"Why choose it: the least walking and a private car between sights, so transfers never become the hardest part of the day.":["为什么选它：步行最少，景点间专车接送，换乘永远不会成为一天中最累的部分。","Почему выбрать: меньше всего ходьбы и личный автомобиль между достопримечательностями, поэтому переезды никогда не станут самой тяжёлой частью дня."],
+"Trade-off: the highest price, and fewer sights so the pace can stay slow.":["取舍：价格最高，景点更少，以换取缓慢的节奏。","Компромисс: самая высокая цена и меньше достопримечательностей, чтобы темп оставался медленным."],
+"Why choose it: the Forbidden City, hutongs and a museum in three days, with a bilingual guide handling tickets and timing.":["为什么选它：三天看故宫、胡同和博物馆，双语导游负责门票与时间安排。","Почему выбрать: Запретный город, хутуны и музей за три дня, а двуязычный гид берёт на себя билеты и расписание."],
+"Trade-off: close to the walking limit, so mornings start on time and afternoons stay free.":["取舍：接近步行上限，因此上午准时出发，下午保持自由。","Компромисс: близко к пределу ходьбы, поэтому утро начинается вовремя, а день остаётся свободным."],
+"Why choose it: metro stations with lifts, free museum entries and a small-group guide keep the same sights for less.":["为什么选它：有电梯的地铁站、博物馆免费入场和小团导游，同样的景点花费更少。","Почему выбрать: станции метро с лифтами, бесплатный вход в музеи и гид для маленькой группы сохраняют те же места за меньшие деньги."],
+"Trade-off: walking sits at the daily cap and the group sets the pace, not your family.":["取舍：步行达到每日上限，节奏由团队而非您的家人决定。","Компромисс: ходьба на пределе дневной нормы, а темп задаёт группа, а не ваша семья."],
+"See why we chose these routes":["查看我们为什么选这些路线","Посмотреть, почему мы выбрали эти маршруты"],
+"This site was not generated in one step. It follows a traceable process: research, persona, information architecture, user flow, wireframes, visual design, components, prototype, then a testing plan and iteration.":["这个网站不是一步生成的。它遵循可追溯的过程：研究、用户画像、信息架构、用户流程、线框图、视觉设计、组件、原型，然后是测试计划与迭代。","Этот сайт не был создан за один шаг. Он следует прослеживаемому процессу: исследование, персона, информационная архитектура, пользовательский сценарий, вайрфреймы, визуальный дизайн, компоненты, прототип, затем план тестирования и итерации."],
+"See the design process":["查看设计过程","Посмотреть процесс проектирования"],
+"Open the Figma file":["打开 Figma 文件","Открыть файл Figma"],
+"Why choose it":["为什么选它","Почему выбрать"],
+"Best for":["适合谁","Кому подходит"],
+"Trade-off":["取舍","Компромисс"],
+"Why it is in":["为什么入选","Почему включено"],
+"Watch out":["注意事项","Обратите внимание"],
+"Beijing has more sights than any family can see. The value here is the choosing: why these routes, who they suit, and what each one trades off — for Maria (38), her mother (68) and her daughter (6), 15–17 October 2026, walking at most 3.5 km a day.":["北京的景点比任何家庭能看完的都多。这里的价值在于选择：为什么是这些路线、适合谁、每条要做何取舍——为 Maria（38 岁）、她的母亲（68 岁）和女儿（6 岁），2026 年 10 月 15–17 日，每天步行最多 3.5 公里。","В Пекине достопримечательностей больше, чем успеет посмотреть любая семья. Ценность здесь — в выборе: почему эти маршруты, кому они подходят и чем каждый поступается — для Марии (38), её мамы (68) и дочери (6), 15–17 октября 2026 года, не более 3,5 км пешком в день."],
+"The rules behind every choice":["每个选择背后的规则","Правила, стоящие за каждым выбором"],
+"Walking budget first":["步行预算优先","Сначала бюджет ходьбы"],
+"Sights are added only while the day stays under 3.5 km. Distance is a design limit, not an afterthought.":["只有当天步行保持在 3.5 公里以内时才添加景点。距离是设计限制，而不是事后考虑。","Достопримечательности добавляются, только пока день остаётся в пределах 3,5 км. Дистанция — это проектное ограничение, а не запоздалая мысль."],
+"One anchor sight a day":["每天一个核心景点","Одна главная достопримечательность в день"],
+"Each day has one headline sight and one lighter experience, so a tired afternoon never breaks the plan.":["每天有一个主景点和一个较轻松的体验，因此疲惫的下午不会打乱计划。","Каждый день — одна главная достопримечательность и одно лёгкое впечатление, поэтому усталый день никогда не ломает план."],
+"Rests before distance":["休息先于距离","Отдых раньше дистанции"],
+"Rest stops, toilets and shade are placed first; the route is drawn between them.":["休息点、卫生间和阴凉处先定位，路线在它们之间绘制。","Места отдыха, туалеты и тень размещаются первыми; маршрут прокладывается между ними."],
+"Ticket difficulty counts":["订票难度也算数","Сложность покупки билетов учитывается"],
+"A sight that is hard to book or far away must earn its place against an easier sight nearby.":["难以预订或距离远的景点，必须与附近更容易的景点竞争才能入选。","Достопримечательность, которую трудно забронировать или которая далеко, должна заслужить своё место в сравнении с более лёгкой рядом."],
+"Three routes: why, who, and the trade-off":["三条路线：为什么、适合谁、取舍是什么","Три маршрута: почему, кому и какой компромисс"],
+"Only three options, because ten options would push the hard work back onto the family.":["只有三个选项，因为十个选项会把难题推回给家庭。","Всего три варианта, потому что десять вариантов вернули бы трудную работу семье."],
+"2.4 km / day":["2.4 公里/天","2,4 км/день"],
+"3.2 km / day":["3.2 公里/天","3,2 км/день"],
+"3.5 km / day":["3.5 公里/天","3,5 км/день"],
+"Rests every 30 min":["每 30 分钟休息","Отдых каждые 30 минут"],
+"Rests every 45 min":["每 45 分钟休息","Отдых каждые 45 минут"],
+"The least walking of the three routes, a private car between sights, and the most rest stops. Transfers and queues are where a 68-year-old and a 6-year-old tire first, so this route spends money there instead of on more sights.":["三条路线中步行最少，景点间专车接送，休息点最多。换乘和排队是 68 岁长者和 6 岁孩子最先疲惫的地方，因此这条路线把钱花在那里，而不是更多景点上。","Меньше всего ходьбы из трёх маршрутов, личный автомобиль между достопримечательностями и больше всего остановок для отдыха. Переезды и очереди — то, где 68-летняя мама и 6-летняя дочь устают первыми, поэтому этот маршрут тратит деньги там, а не на дополнительные места."],
+"A family whose first priority is energy: a tired arrival day, a mother who needs frequent sits, or anyone who would rather see fewer places well.":["以体力为第一优先的家庭：疲惫的抵达日、需要经常坐下的母亲，或宁愿少看几个地方也要看好的人。","Семья, для которой главное — силы: усталый день прибытия, мама, которой нужно часто садиться, или любой, кто предпочитает увидеть меньше мест, но хорошо."],
+"The highest price, and deliberately fewer sights. You give up wandering time in the hutongs to protect the pace.":["价格最高，景点也特意更少。您放弃在胡同漫步的时间，以保护节奏。","Самая высокая цена и намеренно меньше достопримечательностей. Вы отказываетесь от времени прогулок по хутунам ради темпа."],
+"The cultural core in three days — Forbidden City, Temple of Heaven with hutongs, and a museum morning — with a bilingual family guide who handles timed tickets, entrances and pacing so Maria does not have to.":["三天的文化核心——故宫、天坛与胡同、博物馆之晨——双语家庭导游负责分时门票、入口和节奏，Maria 无需操心。","Культурное ядро за три дня — Запретный город, Храм Неба с хутунами и утро в музее — с двуязычным семейным гидом, который берёт на себя билеты по времени, входы и темп, чтобы Марии не приходилось."],
+"This family on 15–17 October: it is the default recommendation because it fits the 3.5 km cap with room to spare and still feels like a real Beijing trip.":["10 月 15–17 日的这个家庭：这是默认推荐，因为它在 3.5 公里上限内仍有余量，同时依然像一次真正的北京之旅。","Эта семья 15–17 октября: это рекомендация по умолчанию, потому что она укладывается в предел 3,5 км с запасом и при этом ощущается как настоящее путешествие по Пекину."],
+"Walking is close to the limit, so the plan depends on starting the main sight in the morning and keeping afternoons free.":["步行接近上限，因此计划依赖于上午参观主景点，下午保持自由。","Ходьба близка к пределу, поэтому план зависит от утреннего начала главной достопримечательности и свободных дней после обеда."],
+"The same headline sights for ¥580 less than Balanced: metro stations chosen for lifts, free museum entries, and a small-group guide instead of a private one. Step-free routing is kept, comfort extras are not.":["同样的主景点，比均衡路线便宜 ¥580：选择有电梯的地铁站、博物馆免费入场、小团导游而非私人导游。保留无台阶路线，不保留舒适附加项。","Те же главные достопримечательности на ¥580 дешевле, чем сбалансированный маршрут: станции метро, выбранные ради лифтов, бесплатный вход в музеи и гид для маленькой группы вместо личного. Маршрут без ступеней сохраняется, дополнительные удобства — нет."],
+"A family watching the budget whose mother is comfortable on the metro and whose daughter can manage a group pace.":["注重预算的家庭，母亲能舒适地乘地铁，女儿能跟上团队节奏。","Семья, следящая за бюджетом, чья мама комфортно ездит в метро, а дочь справляется с групповым темпом."],
+"Walking sits exactly at the 3.5 km cap and the group, not your family, sets the timing. There is the least slack if someone is tired.":["步行正好达到 3.5 公里上限，时间由团队而非您的家人决定。如果有人疲惫，余量最少。","Ходьба ровно на пределе 3,5 км, а расписание задаёт группа, а не ваша семья. Запаса на случай усталости меньше всего."],
+"Compare the three routes":["比较三条路线","Сравнить три маршрута"],
+"Change my needs first":["先调整我的需求","Сначала изменить мои потребности"],
+"Why these sights — and why one is left out":["为什么选这些景点——以及为什么舍弃一个","Почему эти достопримечательности — и почему одна оставлена в стороне"],
+"Chosen first":["首选","Выбрано первым"],
+"The one sight a first-time family should not miss, and it is central, so transfers stay short. Our Day 1 plan uses a step-free entrance and a 2.1 km route with a rest and toilets halfway.":["初次到访的家庭不应错过的景点，且位于市中心，换乘短。我们的第 1 天计划使用无台阶入口和 2.1 公里路线，中途有休息与卫生间。","Та самая достопримечательность, которую семья, приехавшая впервые, не должна пропустить, и она в центре, поэтому переезды короткие. Наш план первого дня использует вход без ступеней и маршрут 2,1 км с отдыхом и туалетами на полпути."],
+"It is large and ticketed by time slot, with security queues. Book through official channels as early as they allow, carry the ID used for booking, and never pair it with a second big sight the same day.":["它面积大、按时段售票，还有安检排队。请尽早通过官方渠道预订，携带预订所用证件，同一天不要再搭配第二个大景点。","Он большой, билеты по временным слотам, с очередями на досмотр. Бронируйте через официальные каналы как можно раньше, берите документ, использованный для бронирования, и никогда не сочетайте его со второй большой достопримечательностью в тот же день."],
+"Chosen for the morning":["为清晨而选","Выбрано ради утра"],
+"A park first and a monument second: flatter paths, shade, benches, and local seniors doing morning tai chi. For a 68-year-old it is the gentlest headline sight; for a 6-year-old there is space to move.":["首先是公园，其次是古迹：平坦小路、树荫、长椅，还有本地长者晨练太极。对 68 岁长者来说这是最温和的主景点；对 6 岁孩子来说有活动空间。","Сначала парк, потом памятник: более ровные дорожки, тень, скамейки и местные пожилые люди, делающие утреннее тайцзи. Для 68-летней мамы это самая лёгкая главная достопримечательность; для 6-летней дочери есть место подвигаться."],
+"Its value is in the morning atmosphere, so it earns an early start on Day 2 rather than an afternoon slot.":["它的价值在于清晨氛围，因此值得第 2 天早出发，而不是安排在下午。","Его ценность — в утренней атмосфере, поэтому он заслуживает раннего начала во второй день, а не дневного слота."],
+"Chosen, but as a choice":["入选，但作为选择题","Выбрано, но как выбор"],
+"Lakeside scenery with a low-effort loop: you can enjoy Kunming Lake without climbing to every hall. It is the best nature option that still works at a gentle pace.":["湖边风光，轻松环线：无需爬遍每座殿宇也能欣赏昆明湖。这是仍能以舒缓节奏进行的最佳自然选项。","Приозёрные пейзажи с лёгким маршрутом: озером Куньмин можно наслаждаться, не поднимаясь к каждому залу. Это лучший вариант природы, который всё ещё работает в спокойном темпе."],
+"It sits away from the centre, so it costs half a day in travel. In a three-day trip it competes with the museum morning — we recommend picking one, not squeezing both.":["它远离市中心，往返要花半天。在三天行程中它与博物馆之晨竞争——我们建议二选一，不要硬挤两个。","Он находится вдали от центра, поэтому дорога занимает полдня. В трёхдневной поездке он конкурирует с утром в музее — мы рекомендуем выбрать одно, а не втискивать оба."],
+"Great Wall":["长城","Великая Китайская стена"],
+"Deliberately not in the 3-day core":["特意不放入三天核心行程","Намеренно не в трёхдневном ядре"],
+"Iconic, but far from the centre, with slopes and steps even where a cable car helps. For three days, a 3.5 km walking cap, a 68-year-old and a 6-year-old, it would consume the energy budget of the whole trip.":["标志性景点，但远离市中心，即使有缆车也有坡道和台阶。对于三天、3.5 公里步行上限、68 岁长者和 6 岁孩子，它会耗尽整趟旅行的体力预算。","Знаменитая, но далеко от центра, со склонами и ступенями даже там, где помогает канатная дорога. За три дня, при пределе ходьбы 3,5 км, с 68-летней мамой и 6-летней дочерью она съела бы энергетический бюджет всей поездки."],
+"Add it only with a fourth day or on the Comfort Route with a private car, choose a gentler section, and check cable-car operation and weather on official channels before you go.":["只有增加第四天或在舒适路线乘专车时才加入，选择较平缓的路段，出发前通过官方渠道查看缆车运行与天气。","Добавляйте её только с четвёртым днём или на комфортном маршруте с личным автомобилем, выбирайте более лёгкий участок и проверяйте работу канатной дороги и погоду в официальных каналах перед поездкой."],
+"Hutongs":["胡同","Хутуны"],
+"Chosen for everyday Beijing":["为日常北京而选","Выбраны ради повседневного Пекина"],
+"Old lanes show how Beijing lives, not only how it ruled: breakfast stalls, courtyards, neighbours. A rickshaw option means the experience does not have to cost walking distance.":["老巷展示北京如何生活，而不只是如何统治：早餐摊、院落、邻里。人力车选项意味着这种体验不必消耗步行距离。","Старые переулки показывают, как Пекин живёт, а не только как он правил: завтрачные лавки, дворы, соседи. Вариант с рикшей означает, что это впечатление не обязано стоить дистанции ходьбы."],
+"Some lanes are uneven, so we stay on main lanes, keep the walk short, and agree any rickshaw price before setting off.":["有些巷子不平坦，因此我们走主巷、缩短步行，并在出发前谈好人力车价格。","Некоторые переулки неровные, поэтому мы держимся главных, делаем прогулку короткой и договариваемся о цене рикши до отправления."],
+"How long do you need?":["需要多长时间？","Сколько времени нужно?"],
+"Half a day":["半天","Полдня"],
+"One anchor sight, done gently":["一个核心景点，慢慢看","Одна главная достопримечательность, не спеша"],
+"Temple of Heaven in the morning, or a hutong walk with lunch. One sight plus a proper rest beats two sights rushed.":["上午去天坛，或胡同漫步加午餐。一个景点加一次真正的休息，胜过匆忙赶两个景点。","Храм Неба утром или прогулка по хутунам с обедом. Одна достопримечательность и полноценный отдых лучше двух впопыхах."],
+"One day":["一天","Один день"],
+"The Forbidden City, with an early finish":["故宫，早点结束","Запретный город, с ранним завершением"],
+"Morning entry, lunch nearby, free afternoon. A single full day should still end before everyone is exhausted.":["上午入场，附近午餐，下午自由。即使只有一整天，也应在所有人筋疲力尽前结束。","Утренний вход, обед рядом, свободный день после обеда. Даже один полный день должен заканчиваться до того, как все выдохнутся."],
+"Two to three days":["两到三天","Два-три дня"],
+"This trip: 15–17 October":["本次行程：10 月 15–17 日","Эта поездка: 15–17 октября"],
+"Forbidden City, then Temple of Heaven with hutongs, then a museum morning or the Summer Palace. Each day has one anchor and one lighter experience.":["故宫，然后天坛与胡同，然后博物馆之晨或颐和园。每天有一个核心景点和一个较轻松的体验。","Запретный город, затем Храм Неба с хутунами, затем утро в музее или Летний дворец. Каждый день — одна главная достопримечательность и одно лёгкое впечатление."],
+"Four days":["四天","Четыре дня"],
+"Add depth, not speed":["增加深度，而不是速度","Добавляйте глубину, а не скорость"],
+"The fourth day is where the Great Wall or the Summer Palace fits without stealing rest from the other days. Extra time buys slack, not a longer checklist.":["第四天可以安排长城或颐和园，而不占用其他日子的休息。额外时间买的是余量，而不是更长的清单。","Четвёртый день — то место, куда помещаются Великая Китайская стена или Летний дворец, не отнимая отдых у других дней. Дополнительное время покупает запас, а не более длинный список."],
+"Practical information":["实用信息","Практическая информация"],
+"How to get there":["如何前往","Как добраться"],
+"Prefer metro stations with lifts, or a taxi or private car door to door when energy matters more than price. Check lift status and step-free entrances before the day, not at the gate.":["优先选择有电梯的地铁站，或在体力比价格更重要时乘出租车或专车门到门。提前查看电梯状态和无台阶入口，而不是到了门口才看。","Предпочитайте станции метро с лифтами, а когда силы важнее цены — такси или личный автомобиль от двери до двери. Проверяйте работу лифтов и входы без ступеней заранее, а не у входа."],
+"Tickets and booking":["门票与预订","Билеты и бронирование"],
+"Popular sights use timed, advance booking through official channels, and museums may need a reservation too. Book early, keep the booking ID with you, and treat any unofficial seller with caution.":["热门景点通过官方渠道分时提前预订，博物馆也可能需要预约。尽早预订，随身携带预订证件，对任何非官方卖家保持谨慎。","Популярные достопримечательности используют бронирование по времени через официальные каналы, а музеям тоже может понадобиться бронь. Бронируйте рано, держите документ бронирования при себе и осторожно относитесь к неофициальным продавцам."],
+"Opening hours":["开放时间","Часы работы"],
+"Hours vary by season and some sights close on certain days, so this page does not print exact times. Check the official site or app for your date before you plan the morning around it.":["开放时间随季节变化，有些景点在特定日子闭馆，因此本页不刊登确切时间。在围绕它安排上午之前，请查看官方网站或应用确认您的日期。","Часы меняются по сезонам, а некоторые места закрыты в отдельные дни, поэтому эта страница не печатает точное время. Проверьте официальный сайт или приложение на вашу дату, прежде чем планировать вокруг него утро."],
+"Opening hours, ticket rules and prices change. Always confirm on the official site or app for the sight before you travel.":["开放时间、订票规则和价格会变化。出行前务必在景点官方网站或应用上确认。","Часы работы, правила билетов и цены меняются. Всегда подтверждайте на официальном сайте или в приложении достопримечательности перед поездкой."],
+"Where to stay, and why":["住在哪里，为什么","Где остановиться и почему"],
+"Near the centre, Dongcheng side":["市中心附近，东城一侧","Рядом с центром, сторона Дунчэн"],
+"Shortest transfers to the Forbidden City and hutongs, which protects the walking budget. The trade-off is price: central family rooms cost more.":["到故宫和胡同的换乘最短，保护步行预算。取舍是价格：市中心家庭房更贵。","Самые короткие переезды к Запретному городу и хутунам, что защищает бюджет ходьбы. Компромисс — цена: семейные номера в центре стоят дороже."],
+"Near the Temple of Heaven":["天坛附近","Рядом с Храмом Неба"],
+"Quieter streets and a park for gentle mornings, usually kinder on price. The trade-off is a longer ride to the Forbidden City on Day 1.":["街道更安静，有公园可供舒缓的清晨，价格通常更友好。取舍是第 1 天去故宫的路程更长。","Более тихие улицы и парк для спокойных утр, обычно добрее по цене. Компромисс — более долгая поездка к Запретному городу в первый день."],
+"By a metro interchange with lifts":["有电梯的地铁换乘站旁","У пересадочной станции метро с лифтами"],
+"The practical choice if the budget matters: one lift station near the hotel keeps every day step-free. Check the hotel itself for a step-free entrance, a lift, a family room and breakfast before booking.":["预算重要时的实用选择：酒店附近一个有电梯的车站让每一天都无台阶。预订前查看酒店本身是否有无台阶入口、电梯、家庭房和早餐。","Практичный выбор, если важен бюджет: одна станция с лифтом рядом с отелем сохраняет каждый день без ступеней. Перед бронированием проверьте сам отель: вход без ступеней, лифт, семейный номер и завтрак."],
+"Questions families ask before choosing":["家庭在选择前常问的问题","Вопросы, которые семьи задают перед выбором"],
+"Is the Great Wall worth it in only three days?":["只有三天，长城值得去吗？","Стоит ли Великая Китайская стена при всего трёх днях?"],
+"For this family, usually not. It is a long transfer plus slopes, and it would use up the energy the other two days need. With a fourth day, or on the Comfort Route with a private car and a cable car, it becomes a good choice instead of a punishing one.":["对这个家庭来说，通常不值得。路程长加坡道，会耗尽另外两天需要的体力。有第四天，或在舒适路线乘专车和缆车时，它就成为好选择，而不是折磨。","Для этой семьи обычно нет. Это долгий переезд плюс склоны, и она израсходует силы, нужные другим двум дням. С четвёртым днём или на комфортном маршруте с личным автомобилем и канатной дорогой она становится хорошим выбором, а не наказанием."],
+"What if my mother is tired in the middle of the day?":["如果我妈妈中途累了怎么办？","Что, если мама устанет в середине дня?"],
+"The plan already assumes it: rests every 30 to 45 minutes, one anchor sight per day, and free afternoons. Drop the lighter second experience first — the route is built so the day still works without it.":["计划已经考虑了这一点：每 30 到 45 分钟休息、每天一个核心景点、下午自由。先放弃较轻松的第二个体验——路线设计为没有它这一天依然成立。","План уже это предполагает: отдых каждые 30–45 минут, одна главная достопримечательность в день и свободные дни после обеда. Сначала откажитесь от второго лёгкого впечатления — маршрут построен так, что день работает и без него."],
+"What if Forbidden City tickets sell out?":["如果故宫门票售罄怎么办？","Что, если билеты в Запретный город распроданы?"],
+"Book through official channels as early as they allow. If your slot is gone, swap Day 1 and Day 2 rather than buying from an unofficial seller, and let the guide re-time the rest of the plan.":["尽早通过官方渠道预订。如果您的时段没了，交换第 1 天和第 2 天，而不是从非官方卖家购买，并让导游重新安排其余计划的时间。","Бронируйте через официальные каналы как можно раньше. Если ваш слот исчез, поменяйте первый и второй дни местами, а не покупайте у неофициального продавца, и позвольте гиду перестроить остальной план."],
+"What happens on a rainy day?":["雨天怎么办？","Что происходит в дождливый день?"],
+"Swap the museum morning into the rainy slot and move the park or hutong time to a dry day. That is why the three days are ordered by flexibility, not only by fame.":["把博物馆之晨换到雨天时段，把公园或胡同时间移到晴天。这就是三天按灵活性而非仅按知名度排序的原因。","Перенесите утро в музее на дождливый слот, а время в парке или хутунах — на сухой день. Поэтому три дня упорядочены по гибкости, а не только по известности."],
+"How much walking is it, really?":["到底要走多少路？","Сколько ходьбы на самом деле?"],
+"Every route stays at or under 3.5 km a day: Comfort 2.4 km, Balanced 3.2 km, Budget-Smart 3.5 km. The itinerary shows each day separately — 2.1 km, 2.8 km and 1.6 km — so you can judge the hardest day before booking.":["每条路线每天不超过 3.5 公里：舒适 2.4 公里、均衡 3.2 公里、省钱 3.5 公里。行程单分别显示每一天——2.1 公里、2.8 公里和 1.6 公里——因此您可以在预订前判断最难的一天。","Каждый маршрут — не более 3,5 км в день: комфортный 2,4 км, сбалансированный 3,2 км, экономный 3,5 км. Маршрут показывает каждый день отдельно — 2,1 км, 2,8 км и 1,6 км — чтобы вы могли оценить самый трудный день до бронирования."],
+"Will a 6-year-old be bored?":["6 岁孩子会无聊吗？","Не будет ли 6-летней дочери скучно?"],
+"Each day mixes one famous sight with something active or tasty: tai chi in the park, a rickshaw ride, a children’s discovery corner, and lunch chosen for families. Shorter sights, more variety, earlier finishes.":["每天把一个著名景点与活动或美食搭配：公园太极、人力车、儿童探索角，以及为家庭挑选的午餐。景点更短、种类更多、结束更早。","Каждый день сочетает одну известную достопримечательность с чем-то активным или вкусным: тайцзи в парке, поездку на рикше, детский уголок открытий и обед, выбранный для семей. Короче места, больше разнообразия, раньше завершение."],
+"How this was designed":["这是如何设计的","Как это было спроектировано"],
+"How this prototype was made":["这个原型是如何做成的","Как был сделан этот прототип"],
+"A traceable path from research to a working website, so the design decisions can be checked, not only the final screens admired.":["一条从研究到可用网站的可追溯路径，因此设计决策可以被核查，而不只是欣赏最终界面。","Прослеживаемый путь от исследования до работающего сайта, чтобы дизайнерские решения можно было проверить, а не только восхищаться финальными экранами."],
+"See the design file":["查看设计文件","Посмотреть файл дизайна"],
+"Desktop and mobile prototype frames, the traceable chain from User Journey to Page Flow to grey UX mock to final UI, the design process and the components and specification live in the Figma file for this project.":["桌面与手机原型框架、从用户旅程到页面流程到灰度 UX 模型再到最终 UI 的可追溯链、设计过程以及组件与规范，都在本项目的 Figma 文件中。","Кадры прототипа для компьютера и телефона, прослеживаемая цепочка от пользовательского путешествия к потоку страниц, серому UX-макету и финальному интерфейсу, процесс проектирования, а также компоненты и спецификация находятся в файле Figma этого проекта."],
+"From research to prototype":["从研究到原型","От исследования до прототипа"],
+"Research":["研究","Исследование"],
+"Course brief, Beijing sights, and the constraints of travelling with a senior and a child: walking limits, rests, toilets, ticket difficulty. Visual references were collected on the course Pinterest board before any screen was drawn.":["课程要求、北京景点，以及与长者和孩子同行的限制：步行上限、休息、卫生间、订票难度。在绘制任何界面之前，视觉参考已收集在课程 Pinterest 画板上。","Задание курса, достопримечательности Пекина и ограничения путешествия с пожилым человеком и ребёнком: пределы ходьбы, отдых, туалеты, сложность билетов. Визуальные референсы были собраны на доске Pinterest курса до того, как был нарисован хоть один экран."],
+"Persona":["用户画像","Персона"],
+"One concrete family anchors every decision: Maria Lindqvist, 38, from Stockholm, with her mother (68) and daughter (6), in Beijing on 15–17 October 2026, walking at most 3.5 km a day. If a screen does not help her choose, it does not belong.":["一个具体的家庭锚定每个决策：Maria Lindqvist，38 岁，来自斯德哥尔摩，与母亲（68 岁）和女儿（6 岁）在 2026 年 10 月 15–17 日到北京，每天步行最多 3.5 公里。如果一个界面不能帮助她选择，它就不该存在。","Одна конкретная семья закрепляет каждое решение: Мария Линдквист, 38 лет, из Стокгольма, с мамой (68) и дочерью (6), в Пекине 15–17 октября 2026 года, не более 3,5 км пешком в день. Если экран не помогает ей выбирать, ему здесь не место."],
+"Information architecture":["信息架构","Информационная архитектура"],
+"Content is organised around choosing, not listing: needs first, then only three routes, then the itinerary, booking, payment protection, the trip itself, and support. Smarter choices explains the reasoning behind the routes.":["内容围绕选择而非罗列组织：先需求，然后只有三条路线，接着行程、预订、付款保障、行程本身和支持。更明智的选择解释路线背后的理由。","Контент организован вокруг выбора, а не списка: сначала потребности, затем только три маршрута, потом маршрут по дням, бронирование, защита оплаты, сама поездка и поддержка. Более разумный выбор объясняет логику маршрутов."],
+"User flow":["用户流程","Пользовательский сценарий"],
+"Planner, route options, itinerary detail, tickets and guide, provider verification, escrow payment, confirmation, My Trips, completion and review, and support with a refund tracker. Every step answers the question the previous step raises.":["规划、路线选项、行程详情、门票与导游、服务商核查、托管付款、确认、我的行程、完成与评价，以及带退款追踪的支持。每一步都回答上一步提出的问题。","Планировщик, варианты маршрутов, детали маршрута, билеты и гид, проверка поставщика, оплата через эскроу, подтверждение, мои поездки, завершение и отзыв, а также поддержка с трекером возврата. Каждый шаг отвечает на вопрос, который ставит предыдущий."],
+"Wireframes":["线框图","Вайрфреймы"],
+"The work is traceable in Figma step by step: User Journey and business process, then Page Flow with phase titles and call-to-action text only, then grey UX mock composition with no final text, then the final UI. Each screen can be followed back to the decision before it.":["工作在 Figma 中逐步可追溯：用户旅程与业务流程，然后只有阶段标题和行动号召文本的页面流程，然后没有最终文本的灰度 UX 模型构图，然后最终 UI。每个界面都能追溯到之前的决策。","Работа прослеживается в Figma шаг за шагом: пользовательское путешествие и бизнес-процесс, затем поток страниц только с названиями фаз и текстом призыва к действию, затем серая UX-композиция без финального текста, затем финальный интерфейс. Каждый экран можно проследить до предыдущего решения."],
+"Visual design":["视觉设计","Визуальный дизайн"],
+"The UI is built over the Ant Design design system, adapted with only a few colours — deep teal, warm sand and an orange call to action — plus large readable type and high contrast, because the audience includes a 68-year-old reading on a phone.":["UI 基于 Ant Design 设计系统构建，只用少数颜色适配——深青、暖沙和橙色行动号召——加上大号易读字体和高对比度，因为受众包括在手机上阅读的 68 岁长者。","Интерфейс построен поверх дизайн-системы Ant Design, адаптированной лишь несколькими цветами — глубоким бирюзовым, тёплым песочным и оранжевым призывом к действию — плюс крупный читаемый шрифт и высокий контраст, потому что аудитория включает 68-летнюю маму, читающую с телефона."],
+"Components and specification":["组件与规范","Компоненты и спецификация"],
+"Buttons, chips, cards, steppers, route cards, timelines and the escrow tracker follow Ant Design component patterns as reusable components with defined states, documented with the design specification in Figma.":["按钮、标签、卡片、步进器、路线卡、时间线和托管追踪遵循 Ant Design 组件模式，作为有明确状态的可复用组件，并与设计规范一起记录在 Figma 中。","Кнопки, чипы, карточки, степперы, карточки маршрутов, временные шкалы и трекер эскроу следуют паттернам компонентов Ant Design как переиспользуемые компоненты с определёнными состояниями, задокументированные со спецификацией дизайна в Figma."],
+"Prototype":["原型","Прототип"],
+"The Figma prototype covers desktop and mobile. This website is the working version of the same flow, with hash routing so every view can be opened and shared directly.":["Figma 原型涵盖桌面与手机。这个网站是同一流程的可用版本，采用 hash 路由，每个视图都能直接打开和分享。","Прототип Figma охватывает компьютер и телефон. Этот сайт — рабочая версия того же сценария, с hash-маршрутизацией, чтобы каждый вид можно было открыть и поделиться напрямую."],
+"Testing plan and iteration":["测试计划与迭代","План тестирования и итерации"],
+"Planned checks are task-based: can a first-time visitor explain why Balanced is recommended, find the walking distance for Day 2, and complete booking without help. Findings will be recorded as design changes, not invented results.":["计划的检查基于任务：初次访客能否解释为什么推荐均衡路线、找到第 2 天的步行距离、并在无帮助下完成预订。发现将记录为设计变更，而不是编造的结果。","Запланированные проверки основаны на задачах: может ли посетитель впервые объяснить, почему рекомендуется сбалансированный маршрут, найти дистанцию ходьбы второго дня и завершить бронирование без помощи. Находки будут записаны как изменения дизайна, а не выдуманные результаты."],
+"Aligned with the course task":["与课程任务对齐","Согласовано с заданием курса"],
+"Non-standard inspiration, adapted":["非标准灵感，适配后应用","Нестандартное вдохновение, адаптированное"],
+"The course points to recent non-standard work — augmented reality, film-like interactive sites, and award galleries such as the Webby Awards. We borrow two ideas, each marked in Figma at the screen where it applies: AR step-free navigation with rest stops on the My Trips screen, and a cinematic travel-poster moment on the trip-complete screen. We differ where our users require it: no gesture-heavy spectacle or autoplay, because a 68-year-old and a 6-year-old need large type, calm pacing and never more than three choices.":["课程指向近期的非标准作品——增强现实、电影式互动网站，以及 Webby Awards 等奖项画廊。我们借用两个想法，每个都在 Figma 中标注于应用的界面：我的行程界面的 AR 无台阶导航与休息点，以及行程完成界面的电影式旅行海报时刻。我们在用户需要处不同：没有手势繁重的奇观或自动播放，因为 68 岁长者和 6 岁孩子需要大字体、平静节奏和永不超过三个选项。","Курс указывает на недавние нестандартные работы — дополненную реальность, интерактивные сайты в духе кино и галереи наград, такие как Webby Awards. Мы заимствуем две идеи, каждая отмечена в Figma на экране, где она применяется: AR-навигацию без ступеней с местами отдыха на экране моих поездок и кинематографичный момент туристического плаката на экране завершения поездки. Мы отличаемся там, где требуют наши пользователи: никакого зрелища с жестами или автоплея, потому что 68-летней маме и 6-летней дочери нужны крупный шрифт, спокойный темп и никогда не больше трёх вариантов."],
+"Post-delivery testing and data (plan)":["交付后测试与数据（计划）","Тестирование и данные после доставки (план)"],
+"Planned, not yet run, and annotated in Figma with arrows to the exact screen: A/B tests on route-card order and choice wording; product logs and web analytics to see where families leave the planner; a short survey after the trip; and benchmark usability tasks, such as explaining why Balanced is recommended. Results will be reported as measured, not assumed.":["计划中，尚未运行，并在 Figma 中用箭头标注到确切界面：路线卡顺序与选择措辞的 A/B 测试；产品日志与网站分析，查看家庭在哪里离开规划；行程后的简短调查；以及基准可用性任务，例如解释为什么推荐均衡路线。结果将按实测报告，而不是假设。","Запланировано, ещё не проведено и аннотировано в Figma стрелками к точному экрану: A/B-тесты порядка карточек маршрутов и формулировок выбора; логи продукта и веб-аналитика, чтобы видеть, где семьи покидают планировщик; короткий опрос после поездки; и эталонные задачи юзабилити, например объяснить, почему рекомендуется сбалансированный маршрут. Результаты будут сообщаться как измеренные, а не предполагаемые."],
+"Users, business process, value":["用户、业务流程、价值","Пользователи, бизнес-процесс, ценность"],
+"Target users are three-generation international families. The business process runs planner, guide and tickets, escrow payment, trip, completion and review, inside a wider system of official ticket channels, metro lifts, maps and guide messaging. Value Canvas view: strengths are visible choice reasoning and a walking cap; improvements needed are real ticket availability, live lift status, and testing with real seniors.":["目标用户是三代同行的国际家庭。业务流程包括规划、导游与门票、托管付款、行程、完成与评价，处于官方订票渠道、地铁电梯、地图和导游消息的更广系统中。Value Canvas 视角：优势是可见的选择理由和步行上限；需要改进的是真实门票供应、实时电梯状态，以及与真实长者的测试。","Целевые пользователи — международные семьи трёх поколений. Бизнес-процесс идёт через планировщик, гида и билеты, оплату через эскроу, поездку, завершение и отзыв, внутри более широкой системы официальных каналов билетов, лифтов метро, карт и сообщений гида. Взгляд Value Canvas: сильные стороны — видимое обоснование выбора и предел ходьбы; нужны улучшения — реальная доступность билетов, живой статус лифтов и тестирование с реальными пожилыми людьми."],
+"What changed along the way":["过程中改变了什么","Что изменилось по пути"],
+"Real photos replaced placeholders":["真实照片替换了占位图","Настоящие фотографии заменили заглушки"],
+"Sight cards and the hero now use real photographs of the Forbidden City, Temple of Heaven, Summer Palace, Great Wall and hutongs, so families can judge places visually.":["景点卡片和主视觉现在使用故宫、天坛、颐和园、长城和胡同的真实照片，家庭可以直观判断地点。","Карточки достопримечательностей и главный экран теперь используют настоящие фотографии Запретного города, Храма Неба, Летнего дворца, Великой Китайской стены и хутунов, чтобы семьи могли оценивать места визуально."],
+"Three languages made real":["三语做真","Три языка сделаны настоящими"],
+"English, Chinese and Russian now translate every view, the navigation and the footer, and the choice is remembered between visits.":["英语、中文和俄语现在翻译每个视图、导航和页脚，选择会在访问之间记住。","Английский, китайский и русский теперь переводят каждый вид, навигацию и подвал, а выбор запоминается между визитами."],
+"Mobile version added":["增加了手机版","Добавлена мобильная версия"],
+"The Figma file gained a matching mobile prototype, and this site collapses to one column with large tap targets on small screens.":["Figma 文件增加了配套的手机原型，这个网站在小屏幕上折叠为一列，带大点击目标。","Файл Figma получил соответствующий мобильный прототип, а этот сайт на маленьких экранах сворачивается в одну колонку с большими зонами нажатия."],
+"Choice reasoning made visible":["选择理由变得可见","Обоснование выбора сделано видимым"],
+"Teacher feedback asked why these routes, not only where to go. The Smarter choices page now states the why, the who and the trade-off for every route and sight.":["老师反馈询问为什么是这些路线，而不只是去哪里。更明智的选择页面现在为每条路线和每个景点说明为什么、适合谁和取舍。","Обратная связь учителя спрашивала, почему эти маршруты, а не только куда пойти. Страница более разумного выбора теперь указывает почему, кому и какой компромисс для каждого маршрута и достопримечательности."],
+"Read the smarter choices":["阅读更明智的选择","Читать более разумный выбор"],
+"About and accessibility":["关于与无障碍","О нас и доступность"]
 };
 const I18N_PATTERNS = [
  [/Covers all (\d+) travellers for/g, ["覆盖全部 $1 位出行人，仅需","Покрывает всех путешественников ($1) за"]],
@@ -961,11 +1360,13 @@ const VIEWS = {
   home: viewHome, planner: viewPlanner, routes: viewRoutes, itinerary: viewItinerary,
   booking: viewBooking, wallet: viewWallet, confirmation: viewConfirmation,
   trips: viewTrips, complete: viewComplete, support: viewSupport, about: viewAbout,
+  choices: viewChoices, process: viewProcess,
 };
 const TITLES = { home:"Home", planner:"AI Planner", routes:"Route options", itinerary:"Itinerary detail",
   booking:"Booking", verify:"Provider verification", wallet:"Wallet, escrow & insurance",
   confirmation:"Order confirmation", trips:"My Trips", complete:"Trip complete",
-  support:"Support", about:"About & Accessibility" };
+  support:"Support", about:"About & Accessibility",
+  choices:"Smarter choices", process:"Design process" };
 
 function currentRoute(){
   const name = (location.hash.replace(/^#\/?/, "") || "home").split("?")[0];
